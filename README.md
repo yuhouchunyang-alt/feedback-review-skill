@@ -8,8 +8,8 @@
 
 ## 效果预览（10 秒看懂核心价值）
 
-### 1. 真实公开数据实测产物（Dify 30 条 GitHub Issues → 11 组可追溯问题清单）
-![问题清单预览](assets/report_preview.png)
+### 1. 可视化核验与人工复核看板（内置 `report_viewer.html`，支持导入任意批次并一键导出 `人工复核.json`）
+![可视化核验看板预览](assets/report_preview.png)
 
 ### 2. 确定性核验拦截与 14 项自动化测试（防幻觉 / 防漏项 / 防前提冲突）
 ![核验拦截预览](assets/guardrail_error_preview.png)
@@ -66,8 +66,9 @@ flowchart TD
 
 ## 4. 快速启动（零第三方依赖，Python 3.10+）
 
-### 方式一：Windows 一键演示
-双击项目根目录的 [启动示例.cmd](启动示例.cmd)（或运行 `.\run_demo.ps1`），脚本会自动调用系统 `python` 重新核验演示数据并打开新生成的结果目录。
+### 方式一：双击打开可视化看板 / Windows 一键演示
+- **可视化看板**：直接用浏览器双击打开根目录的 [report_viewer.html](report_viewer.html)，即可交互浏览 Dify 30 条实测结果、导入任意新批次 `结果数据.json`，并在界面上逐组勾选复核状态后一键导出 `人工复核.json`。
+- **一键运行演示**：双击项目根目录的 [启动示例.cmd](启动示例.cmd)（或运行 `.\run_demo.ps1`），脚本会自动调用系统 `python` 重新核验演示数据并打开新生成的结果目录。
 
 ### 方式二：命令行完整跑通新反馈
 
@@ -148,6 +149,7 @@ python -X utf8 .\feedback-review\scripts\feedback_pipeline.py finish `
 ```text
 feedback-review-skill/
 ├─ README.md                          项目说明与效果预览
+├─ report_viewer.html                 零依赖单页可视化核验与人工复核看板（双击即用）
 ├─ .gitignore                         Git 忽略配置（忽略 runs/ 与缓存）
 ├─ 启动示例.cmd                        Windows 双击演示入口
 ├─ run_demo.ps1                       自动调用系统 Python 运行演示
