@@ -94,9 +94,21 @@ python -X utf8 .\feedback-review\tests\test_pipeline.py
 
 ---
 
-## 5. 在支持 Skill 的 AI 工具中直接调用
+## 5. 如何安装到你的 AI Agent（支持主流国内外 Agent）
 
-将 `feedback-review/` 目录复制到你的 Agent Skill 目录，或直接将 [feedback-review/SKILL.md](feedback-review/SKILL.md) 提供给 AI：
+本项目遵循通用 **Agent Skills 规范**（`SKILL.md` + 零依赖 Python 标准库脚本），不绑定特定大模型或私有 API。
+
+- **已实测通过**：Codex、Antigravity（14 项单元测试与 Dify 30 条真实公开数据链路均已跑通）。
+- **兼容生态（按同一规范接入）**：任何支持读取本地文件与运行终端命令的 Agent（如 **Claude Code、Cursor、WorkBuddy、搭子 DuMate、Trae**，以及接入 **DeepSeek-V3 / R1 API** 的 Agent）。
+
+### 安装方式（二选一）
+
+| 方式 | 操作方法 |
+|---|---|
+| **方式 A：安装为本地 Skill** | 将 `feedback-review/` 文件夹复制到你的 Agent 技能目录：<br>• **Antigravity**：`~/.gemini/config/skills/` 或项目 `.agents/skills/`<br>• **Codex**：`~/.codex/skills/` 或项目 `.agents/skills/`<br>• **Claude Code**：`~/.claude/skills/` 或项目 `.claude/skills/`<br>• **WorkBuddy / Trae / Cursor**：直接放入工作区根目录或对应的自定义 Skills 目录 |
+| **方式 B：零安装直接调用** | 无需配置目录，直接把 [feedback-review/SKILL.md](feedback-review/SKILL.md) 路径发给你的 AI 并粘贴下方口令 |
+
+### 可直接复制的触发口令
 
 > 请读取 `feedback-review/SKILL.md`，按其中流程处理我提供的新反馈：先保留原始编号、原话和补充信息整理任务包，再根据规则生成本轮 `analysis.json`，最后运行 `finish` 核验脚本交付问题清单、周报和人工复核表（人工状态默认保留 `pending`）。
 
