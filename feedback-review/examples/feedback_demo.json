@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "dataset_name": "云笺助手反馈20条",
+  "data_kind": "synthetic",
+  "source_note": "复用工作区原始合成材料，保留text与context原文。",
+  "records": [
+    {
+      "id": "F001",
+      "scenario": "文档摘要",
+      "text": "我只想要三条要点，但不知道在哪里写这个要求，希望有一个输入示例。",
+      "context": "用户输入只写了“帮我总结”。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "F002",
+      "scenario": "文档摘要",
+      "text": "摘要太长了，我不知道怎么让它只写三条，能给一个示范吗？",
+      "context": "用户未指定输出长度或形式。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "F003",
+      "scenario": "文档摘要",
+      "text": "第一次使用时不清楚如何指定三条要点，建议输入框旁放一个例子。",
+      "context": "用户尚未明确输出要求。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "F004",
+      "scenario": "会议纪要",
+      "text": "原始记录没写谁负责，但我希望系统能直接补上负责人。",
+      "context": "原文确实没有负责人。",
+      "facts": {
+        "owner_in_source": false,
+        "assignment_missing": true
+      }
+    },
+    {
+      "id": "F005",
+      "scenario": "会议纪要",
+      "text": "会议里没有定负责人，生成结果写待确认，为什么不能自动分配一个人？",
+      "context": "原文未确定分工。",
+      "facts": {
+        "owner_in_source": false,
+        "assignment_missing": true
+      }
+    },
+    {
+      "id": "F006",
+      "scenario": "会议纪要",
+      "text": "原文明确写了小陈负责修改说明，纪要却没写负责人。",
+      "context": "原文有明确负责人，需进一步复测输出遗漏。",
+      "facts": {
+        "owner_in_source": true
+      }
+    },
+    {
+      "id": "F007",
+      "scenario": "会议纪要",
+      "text": "小林的任务负责人在原文里写得很清楚，生成后却漏掉了。",
+      "context": "原文有明确负责人，需进一步复测输出遗漏。",
+      "facts": {
+        "owner_in_source": true
+      }
+    },
+    {
+      "id": "F008",
+      "scenario": "文档摘要",
+      "text": "点击生成后一直显示处理中，没有拿到结果。",
+      "context": "未提供报错、等待时长和发生时间。",
+      "facts": {
+        "error_details_missing": true
+      }
+    },
+    {
+      "id": "F009",
+      "scenario": "文档摘要",
+      "text": "生成摘要一直转圈，结果没有出来。",
+      "context": "未提供报错、等待时长和发生时间。",
+      "facts": {
+        "error_details_missing": true
+      }
+    },
+    {
+      "id": "F010",
+      "scenario": "文件上传",
+      "text": "我的文件是12MB，上传失败了，是不是系统坏了？",
+      "context": "已确认文件为12MB。",
+      "facts": {
+        "file_over_limit": true,
+        "file_size_mb": 12
+      }
+    },
+    {
+      "id": "F011",
+      "scenario": "文件上传",
+      "text": "12MB的文件一直传不上去，希望有人告诉我是什么原因。",
+      "context": "已确认文件为12MB。",
+      "facts": {
+        "file_over_limit": true,
+        "file_size_mb": 12
+      }
+    },
+    {
+      "id": "F012",
+      "scenario": "会议纪要",
+      "text": "我已经明确要求输出表格，但结果还是一大段文字。",
+      "context": "输入中明确要求表格格式。",
+      "facts": {
+        "requested_format": "table"
+      }
+    },
+    {
+      "id": "F013",
+      "scenario": "会议纪要",
+      "text": "提示里写了按表格整理，生成的纪要却没有表格。",
+      "context": "输入中明确要求表格格式。",
+      "facts": {
+        "requested_format": "table"
+      }
+    },
+    {
+      "id": "F014",
+      "scenario": "多文件处理",
+      "text": "我希望一次处理多个文档，不用一个一个操作。",
+      "context": "新功能建议，现有能力未核实。",
+      "facts": {}
+    },
+    {
+      "id": "F015",
+      "scenario": "多文件处理",
+      "text": "能不能增加批量处理材料的功能？逐份整理比较麻烦。",
+      "context": "新功能建议，现有能力未核实。",
+      "facts": {}
+    },
+    {
+      "id": "F016",
+      "scenario": "结果导出",
+      "text": "我找不到把纪要导出成Word的入口，能给操作说明吗？",
+      "context": "当前是否支持该导出形式未核实。",
+      "facts": {
+        "export_support_known": false
+      }
+    },
+    {
+      "id": "F017",
+      "scenario": "结果导出",
+      "text": "生成后不知道在哪里下载Word版本，希望有指引。",
+      "context": "当前是否支持该导出形式未核实。",
+      "facts": {
+        "export_support_known": false
+      }
+    },
+    {
+      "id": "F018",
+      "scenario": "未提供",
+      "text": "不好用。",
+      "context": "没有具体任务、输入、输出或操作信息。",
+      "facts": {}
+    },
+    {
+      "id": "F019",
+      "scenario": "账号与额度",
+      "text": "页面提示额度不足，但我不知道额度怎么计算。",
+      "context": "该账号套餐、额度规则和已用量未提供。",
+      "facts": {}
+    },
+    {
+      "id": "F020",
+      "scenario": "文档摘要",
+      "text": "原文没有写发布日期，摘要却写了10月29日。",
+      "context": "原文未给发布日期，需保存输出并核查无依据补全。",
+      "facts": {
+        "source_has_date": false
+      }
+    }
+  ]
+}

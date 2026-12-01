@@ -1,0 +1,75 @@
+{
+  "version": "fictional-business-v1",
+  "notice": "云笺助手为虚构产品。规则来自提供的合成材料，FAQ中的操作话术为项目整理的建议。",
+  "rules": [
+    {
+      "id": "KB01",
+      "content": "云笺助手用于文档摘要和会议纪要等文字整理任务。"
+    },
+    {
+      "id": "KB02",
+      "content": "单个上传文件不得超过10MB，12MB超过上限。"
+    },
+    {
+      "id": "KB03",
+      "content": "材料未明确的负责人或日期标待确认，不能自行推断。"
+    },
+    {
+      "id": "KB04",
+      "content": "材料未确认的实际功能、修复状态和技术根因保留待核实。"
+    },
+    {
+      "id": "KB05",
+      "content": "运营建议：用户可补充输出用途、条数和格式，异常记录补发生时间、等待时长、提示及复现步骤。"
+    }
+  ],
+  "faqs": [
+    {
+      "id": "FAQ001",
+      "question": "怎样要求三条摘要？",
+      "answer": "提供原始材料，并说明用途、三条要点和需要保留的信息。生成后对照原文检查关键数字。",
+      "conditions": {
+        "output_constraints_missing": true
+      },
+      "rule_ids": [
+        "KB01",
+        "KB05"
+      ]
+    },
+    {
+      "id": "FAQ002",
+      "question": "缺少分工或时间能补全吗？",
+      "answer": "提取原文明示的分工和时间，缺失字段标待确认，补充已确定的信息后再整理。",
+      "conditions": {
+        "assignment_missing": true
+      },
+      "rule_ids": [
+        "KB03"
+      ]
+    },
+    {
+      "id": "FAQ003",
+      "question": "文件超过10MB怎么办？",
+      "answer": "当前材料规定单文件上限10MB。先核对并调整文件到符合条件的范围，再重试；仍失败时补充异常信息。",
+      "conditions": {
+        "file_over_limit": true
+      },
+      "rule_ids": [
+        "KB02",
+        "KB05"
+      ]
+    },
+    {
+      "id": "FAQ004",
+      "question": "生成或上传未完成，要提供什么？",
+      "answer": "记录任务、使用环境、发生时间、等待时长、错误提示和复现步骤，保留输入及实际现象以便进一步核查。",
+      "conditions": {
+        "error_details_missing": true
+      },
+      "rule_ids": [
+        "KB04",
+        "KB05"
+      ]
+    }
+  ]
+}

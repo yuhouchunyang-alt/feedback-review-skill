@@ -1,0 +1,19 @@
+test_cli_failure_produces_no_result_folder (__main__.FeedbackPipelineTests.test_cli_failure_produces_no_result_folder) ... ok
+test_conflicting_source_conditions_rejected (__main__.FeedbackPipelineTests.test_conflicting_source_conditions_rejected) ... ok
+test_duplicate_group_assignment_rejected (__main__.FeedbackPipelineTests.test_duplicate_group_assignment_rejected) ... ok
+test_duplicate_input_id_rejected (__main__.FeedbackPipelineTests.test_duplicate_input_id_rejected) ... ok
+test_existing_output_is_preserved (__main__.FeedbackPipelineTests.test_existing_output_is_preserved) ... ok
+test_inapplicable_faq_rejected (__main__.FeedbackPipelineTests.test_inapplicable_faq_rejected) ... ok
+test_invented_evidence_rejected (__main__.FeedbackPipelineTests.test_invented_evidence_rejected) ... ok
+test_missing_source_rejected (__main__.FeedbackPipelineTests.test_missing_source_rejected) ... ok
+test_partial_review_preserves_pending_groups (__main__.FeedbackPipelineTests.test_partial_review_preserves_pending_groups) ... ok
+test_report_preserves_source_and_totals (__main__.FeedbackPipelineTests.test_report_preserves_source_and_totals) ... ok
+test_second_batch_has_independent_size_and_result (__main__.FeedbackPipelineTests.test_second_batch_has_independent_size_and_result) ... ok
+test_stale_analysis_rejected (__main__.FeedbackPipelineTests.test_stale_analysis_rejected) ... ok
+test_stale_human_review_rejected (__main__.FeedbackPipelineTests.test_stale_human_review_rejected) ... ok
+test_unavailable_faq_rejected (__main__.FeedbackPipelineTests.test_unavailable_faq_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.151s
+
+OK

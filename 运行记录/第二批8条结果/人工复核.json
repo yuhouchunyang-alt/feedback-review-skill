@@ -1,0 +1,37 @@
+{
+  "input_digest": "96e396f92b21760faec21a254ceb2a0f0a7bb3ca02346fce978eff900cd534c9",
+  "analysis_digest": "5b852aa266ca18694dc223f191249f18dffd8d50d6cb391ab4698fe4b7a5f525",
+  "reviewer": "",
+  "decisions": [
+    {
+      "group_id": "G001",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G002",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G003",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G004",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G005",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G006",
+      "decision": "pending",
+      "note": ""
+    }
+  ]
+}

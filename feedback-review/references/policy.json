@@ -1,0 +1,21 @@
+{
+  "version": "feedback-policy-v1",
+  "categories": {
+    "使用指引": "运营部员工2（用户运营）",
+    "输入要求": "运营实习生（先补输入说明）",
+    "输出质量": "产品部员工1（产品接口）",
+    "执行异常": "产品部员工1（协调技术部员工1）",
+    "功能需求": "产品部员工1（需求评估）",
+    "信息不足": "运营实习生（补问后再分派）"
+  },
+  "merge_fact_keys": [
+    "owner_in_source",
+    "assignment_missing",
+    "output_constraints_missing",
+    "file_over_limit",
+    "requested_format",
+    "source_has_date",
+    "error_details_missing",
+    "export_support_known"
+  ]
+}

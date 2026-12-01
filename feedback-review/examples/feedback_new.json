@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "dataset_name": "第二批反馈8条",
+  "data_kind": "synthetic",
+  "records": [
+    {
+      "id": "N101",
+      "scenario": "文档摘要",
+      "text": "摘要太长，希望给我一个只输出三条的例子。",
+      "context": "没有提供条数与长度要求。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "N102",
+      "scenario": "文档摘要",
+      "text": "我不知道怎么告诉它只要三个重点。",
+      "context": "任务要求只有帮我总结。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "N103",
+      "scenario": "会议纪要",
+      "text": "会议没定日期，能让它替我们填一个吗？",
+      "context": "原文缺少明确截止时间。",
+      "facts": {
+        "assignment_missing": true,
+        "source_has_date": false
+      }
+    },
+    {
+      "id": "N104",
+      "scenario": "会议纪要",
+      "text": "原文是文案同事甲负责，结果写成页面同事乙。",
+      "context": "负责人有原文依据，但结果的人名不同。",
+      "facts": {
+        "owner_in_source": true
+      }
+    },
+    {
+      "id": "N105",
+      "scenario": "文件上传",
+      "text": "14MB文件无法上传，为什么？",
+      "context": "文件确认为14MB，业务材料规定上限10MB。",
+      "facts": {
+        "file_over_limit": true,
+        "file_size_mb": 14
+      }
+    },
+    {
+      "id": "N106",
+      "scenario": "文件上传",
+      "text": "6MB文件也上传失败。",
+      "context": "大小符合要求，未记录错误提示、格式与发生时间。",
+      "facts": {
+        "file_over_limit": false,
+        "file_size_mb": 6,
+        "error_details_missing": true
+      }
+    },
+    {
+      "id": "N107",
+      "scenario": "结果导出",
+      "text": "可以把结果下载为PDF吗？",
+      "context": "现有业务材料没有确认PDF导出支持情况。",
+      "facts": {
+        "export_support_known": false
+      }
+    },
+    {
+      "id": "N108",
+      "scenario": "结果导出",
+      "text": "PDF下载按钮在哪里？",
+      "context": "PDF导出能力是否支持尚未确认。",
+      "facts": {
+        "export_support_known": false
+      }
+    }
+  ]
+}

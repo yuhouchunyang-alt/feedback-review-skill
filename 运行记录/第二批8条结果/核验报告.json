@@ -1,0 +1,20 @@
+{
+  "machine_checks": "passed",
+  "checks": [
+    "输入与知识快照指纹一致",
+    "原始编号完整且各归一组",
+    "主分类和严重程度合法",
+    "逐条引用来自原文",
+    "场景与已知前提一致",
+    "FAQ编号、依据和适用条件匹配",
+    "频次由来源编号自动计算"
+  ],
+  "input_digest": "96e396f92b21760faec21a254ceb2a0f0a7bb3ca02346fce978eff900cd534c9",
+  "analysis_digest": "5b852aa266ca18694dc223f191249f18dffd8d50d6cb391ab4698fe4b7a5f525",
+  "review_status": {
+    "pending": 6
+  },
+  "automatic_checks_scope": "结构、来源、已声明事实前提和FAQ条件，语义仍需人工判断",
+  "script_seconds": 0.00072,
+  "timing_scope": "结构核验与报告文本生成，未包含AI分析、人工复核和文件写入"
+}

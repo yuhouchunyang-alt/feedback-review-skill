@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-08T00:51:14+08:00",
+  "input_digest": "96e396f92b21760faec21a254ceb2a0f0a7bb3ca02346fce978eff900cd534c9",
+  "analysis_digest": "5b852aa266ca18694dc223f191249f18dffd8d50d6cb391ab4698fe4b7a5f525",
+  "execution_mode": "agent_result",
+  "analyst": "本次会话AI助手，2026-11-08读取合成输入后形成",
+  "analysis_method": "agent",
+  "data_kind": "synthetic",
+  "reviewer": "",
+  "record_count": 8,
+  "group_count": 6,
+  "category_counts": {
+    "使用指引": 3,
+    "输入要求": 1,
+    "输出质量": 1,
+    "执行异常": 1,
+    "功能需求": 0,
+    "信息不足": 2
+  },
+  "review_counts": {
+    "pending": 6
+  },
+  "records": [
+    {
+      "id": "N101",
+      "scenario": "文档摘要",
+      "text": "摘要太长，希望给我一个只输出三条的例子。",
+      "context": "没有提供条数与长度要求。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "N102",
+      "scenario": "文档摘要",
+      "text": "我不知道怎么告诉它只要三个重点。",
+      "context": "任务要求只有帮我总结。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "N103",
+      "scenario": "会议纪要",
+      "text": "会议没定日期，能让它替我们填一个吗？",
+      "context": "原文缺少明确截止时间。",
+      "facts": {
+        "assignment_missing": true,
+        "source_has_date": false
+      }
+    },
+    {
+      "id": "N104",
+      "scenario": "会议纪要",
+      "text": "原文是文案同事甲负责，结果写成页面同事乙。",
+      "context": "负责人有原文依据，但结果的人名不同。",
+      "facts": {
+        "owner_in_source": true
+      }
+    },
+    {
+      "id": "N105",
+      "scenario": "文件上传",
+      "text": "14MB文件无法上传，为什么？",
+      "context": "文件确认为14MB，业务材料规定上限10MB。",
+      "facts": {
+        "file_over_limit": true,
+        "file_size_mb": 14
+      }
+    },
+    {
+      "id": "N106",
+      "scenario": "文件上传",
+      "text": "6MB文件也上传失败。",
+      "context": "大小符合要求，未记录错误提示、格式与发生时间。",
+      "facts": {
+        "file_over_limit": false,
+        "file_size_mb": 6,
+        "error_details_missing": true
+      }
+    },
+    {
+      "id": "N107",
+      "scenario": "结果导出",
+      "text": "可以把结果下载为PDF吗？",
+      "context": "现有业务材料没有确认PDF导出支持情况。",
+      "facts": {
+        "export_support_known": false
+      }
+    },
+    {
+      "id": "N108",
+      "scenario": "结果导出",
+      "text": "PDF下载按钮在哪里？",
+      "context": "PDF导出能力是否支持尚未确认。",
+      "facts": {
+        "export_support_known": false
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "G003",
+      "title": "生成结果改错明确负责人",
+      "category": "输出质量",
+      "severity": "高",
+      "source_ids": [
+        "N104"
+      ],
+      "reason": "原文明确负责人而输出改成人名不同的同事，影响分工判断。",
+      "evidence": [
+        {
+          "record_id": "N104",
+          "quote": "原文是文案同事甲负责，结果写成页面同事乙。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "保存原文和结果对照，修正人名并提交产品复测。",
+      "missing_information": [
+        "原始输入",
+        "输出文件",
+        "版本"
+      ],
+      "needs_product_review": true,
+      "count": 1,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G001",
+      "title": "需要简短摘要的明确输入示例",
+      "category": "使用指引",
+      "severity": "中",
+      "source_ids": [
+        "N101",
+        "N102"
+      ],
+      "reason": "两条输入均缺少明确条数要求，可提供可复制的指令示例。",
+      "evidence": [
+        {
+          "record_id": "N101",
+          "quote": "摘要太长，希望给我一个只输出三条的例子。"
+        },
+        {
+          "record_id": "N102",
+          "quote": "我不知道怎么告诉它只要三个重点。"
+        }
+      ],
+      "faq_id": "FAQ001",
+      "suggestion": "提供三条摘要示例，邀请用户试做并核对关键事实。",
+      "missing_information": [],
+      "needs_product_review": false,
+      "count": 2,
+      "suggested_owner": "运营部员工2（用户运营）",
+      "faq_answer": "提供原始材料，并说明用途、三条要点和需要保留的信息。生成后对照原文检查关键数字。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G006",
+      "title": "PDF导出能力和入口待确认",
+      "category": "信息不足",
+      "severity": "中",
+      "source_ids": [
+        "N107",
+        "N108"
+      ],
+      "reason": "共同诉求是PDF下载，但参考资料尚未确认该能力。",
+      "evidence": [
+        {
+          "record_id": "N107",
+          "quote": "可以把结果下载为PDF吗？"
+        },
+        {
+          "record_id": "N108",
+          "quote": "PDF下载按钮在哪里？"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "核实当前端的PDF导出支持情况，再给路径或记录需求。",
+      "missing_information": [
+        "使用端",
+        "版本",
+        "功能支持范围"
+      ],
+      "needs_product_review": true,
+      "count": 2,
+      "suggested_owner": "运营实习生（补问后再分派）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G002",
+      "title": "希望补出会议未确定的日期",
+      "category": "使用指引",
+      "severity": "中",
+      "source_ids": [
+        "N103"
+      ],
+      "reason": "日期在原文中缺失，按业务规则保留待确认。",
+      "evidence": [
+        {
+          "record_id": "N103",
+          "quote": "会议没定日期，能让它替我们填一个吗？"
+        }
+      ],
+      "faq_id": "FAQ002",
+      "suggestion": "解释缺失时间处理方法，补充已确认日期后再生成。",
+      "missing_information": [],
+      "needs_product_review": false,
+      "count": 1,
+      "suggested_owner": "运营部员工2（用户运营）",
+      "faq_answer": "提取原文明示的分工和时间，缺失字段标待确认，补充已确定的信息后再整理。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G004",
+      "title": "14MB文件超过10MB限制",
+      "category": "输入要求",
+      "severity": "中",
+      "source_ids": [
+        "N105"
+      ],
+      "reason": "已确认文件14MB且限制10MB，超限事实明确。",
+      "evidence": [
+        {
+          "record_id": "N105",
+          "quote": "14MB文件无法上传，为什么？"
+        }
+      ],
+      "faq_id": "FAQ003",
+      "suggestion": "按已知上限调整文件，重试后记录结果。",
+      "missing_information": [],
+      "needs_product_review": false,
+      "count": 1,
+      "suggested_owner": "运营实习生（先补输入说明）",
+      "faq_answer": "当前材料规定单文件上限10MB。先核对并调整文件到符合条件的范围，再重试；仍失败时补充异常信息。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G005",
+      "title": "6MB上传失败需补异常证据",
+      "category": "执行异常",
+      "severity": "中",
+      "source_ids": [
+        "N106"
+      ],
+      "reason": "大小符合上限，错误提示和文件格式等信息缺失，需按异常排查。",
+      "evidence": [
+        {
+          "record_id": "N106",
+          "quote": "6MB文件也上传失败。"
+        }
+      ],
+      "faq_id": "FAQ004",
+      "suggestion": "补充格式、错误提示和时间，保留重试结果后转产品核查。",
+      "missing_information": [
+        "文件格式",
+        "错误提示",
+        "发生时间",
+        "复现步骤"
+      ],
+      "needs_product_review": true,
+      "count": 1,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": "记录任务、使用环境、发生时间、等待时长、错误提示和复现步骤，保留输入及实际现象以便进一步核查。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    }
+  ]
+}

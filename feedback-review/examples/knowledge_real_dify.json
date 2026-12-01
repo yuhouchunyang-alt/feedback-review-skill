@@ -1,0 +1,15 @@
+{
+  "version": "dify-public-issues-knowledge-v1",
+  "product": "Dify (langgenius/dify 公开社区 Issue)",
+  "rules": [
+    {
+      "id": "DR001",
+      "content": "数据丢失、跨租户/跨知识库误删或安全审核失效类问题优先定级为高严重程度，需研发与产品联合确认。"
+    },
+    {
+      "id": "DR002",
+      "content": "公开 GitHub Issue 未附官方客服 FAQ 规则时，faq_id 统一保留 null，不虚构官方回复。"
+    }
+  ],
+  "faqs": []
+}

@@ -1,0 +1,580 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-08T00:51:14+08:00",
+  "input_digest": "752082cc55c94a318edffc033e869513bcefb3853d5299c14107af6149be51a6",
+  "analysis_digest": "e782bf289a5c4af90b36a88bb03e38257858b93c339cdba50ae0b0fcba09d90b",
+  "execution_mode": "agent_result",
+  "analyst": "本次会话AI助手，2026-11-08读取合成输入后形成",
+  "analysis_method": "agent",
+  "data_kind": "synthetic",
+  "reviewer": "",
+  "record_count": 20,
+  "group_count": 11,
+  "category_counts": {
+    "使用指引": 5,
+    "输入要求": 2,
+    "输出质量": 5,
+    "执行异常": 2,
+    "功能需求": 2,
+    "信息不足": 4
+  },
+  "review_counts": {
+    "pending": 11
+  },
+  "records": [
+    {
+      "id": "F001",
+      "scenario": "文档摘要",
+      "text": "我只想要三条要点，但不知道在哪里写这个要求，希望有一个输入示例。",
+      "context": "用户输入只写了“帮我总结”。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "F002",
+      "scenario": "文档摘要",
+      "text": "摘要太长了，我不知道怎么让它只写三条，能给一个示范吗？",
+      "context": "用户未指定输出长度或形式。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "F003",
+      "scenario": "文档摘要",
+      "text": "第一次使用时不清楚如何指定三条要点，建议输入框旁放一个例子。",
+      "context": "用户尚未明确输出要求。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "F004",
+      "scenario": "会议纪要",
+      "text": "原始记录没写谁负责，但我希望系统能直接补上负责人。",
+      "context": "原文确实没有负责人。",
+      "facts": {
+        "owner_in_source": false,
+        "assignment_missing": true
+      }
+    },
+    {
+      "id": "F005",
+      "scenario": "会议纪要",
+      "text": "会议里没有定负责人，生成结果写待确认，为什么不能自动分配一个人？",
+      "context": "原文未确定分工。",
+      "facts": {
+        "owner_in_source": false,
+        "assignment_missing": true
+      }
+    },
+    {
+      "id": "F006",
+      "scenario": "会议纪要",
+      "text": "原文明确写了小陈负责修改说明，纪要却没写负责人。",
+      "context": "原文有明确负责人，需进一步复测输出遗漏。",
+      "facts": {
+        "owner_in_source": true
+      }
+    },
+    {
+      "id": "F007",
+      "scenario": "会议纪要",
+      "text": "小林的任务负责人在原文里写得很清楚，生成后却漏掉了。",
+      "context": "原文有明确负责人，需进一步复测输出遗漏。",
+      "facts": {
+        "owner_in_source": true
+      }
+    },
+    {
+      "id": "F008",
+      "scenario": "文档摘要",
+      "text": "点击生成后一直显示处理中，没有拿到结果。",
+      "context": "未提供报错、等待时长和发生时间。",
+      "facts": {
+        "error_details_missing": true
+      }
+    },
+    {
+      "id": "F009",
+      "scenario": "文档摘要",
+      "text": "生成摘要一直转圈，结果没有出来。",
+      "context": "未提供报错、等待时长和发生时间。",
+      "facts": {
+        "error_details_missing": true
+      }
+    },
+    {
+      "id": "F010",
+      "scenario": "文件上传",
+      "text": "我的文件是12MB，上传失败了，是不是系统坏了？",
+      "context": "已确认文件为12MB。",
+      "facts": {
+        "file_over_limit": true,
+        "file_size_mb": 12
+      }
+    },
+    {
+      "id": "F011",
+      "scenario": "文件上传",
+      "text": "12MB的文件一直传不上去，希望有人告诉我是什么原因。",
+      "context": "已确认文件为12MB。",
+      "facts": {
+        "file_over_limit": true,
+        "file_size_mb": 12
+      }
+    },
+    {
+      "id": "F012",
+      "scenario": "会议纪要",
+      "text": "我已经明确要求输出表格，但结果还是一大段文字。",
+      "context": "输入中明确要求表格格式。",
+      "facts": {
+        "requested_format": "table"
+      }
+    },
+    {
+      "id": "F013",
+      "scenario": "会议纪要",
+      "text": "提示里写了按表格整理，生成的纪要却没有表格。",
+      "context": "输入中明确要求表格格式。",
+      "facts": {
+        "requested_format": "table"
+      }
+    },
+    {
+      "id": "F014",
+      "scenario": "多文件处理",
+      "text": "我希望一次处理多个文档，不用一个一个操作。",
+      "context": "新功能建议，现有能力未核实。",
+      "facts": {}
+    },
+    {
+      "id": "F015",
+      "scenario": "多文件处理",
+      "text": "能不能增加批量处理材料的功能？逐份整理比较麻烦。",
+      "context": "新功能建议，现有能力未核实。",
+      "facts": {}
+    },
+    {
+      "id": "F016",
+      "scenario": "结果导出",
+      "text": "我找不到把纪要导出成Word的入口，能给操作说明吗？",
+      "context": "当前是否支持该导出形式未核实。",
+      "facts": {
+        "export_support_known": false
+      }
+    },
+    {
+      "id": "F017",
+      "scenario": "结果导出",
+      "text": "生成后不知道在哪里下载Word版本，希望有指引。",
+      "context": "当前是否支持该导出形式未核实。",
+      "facts": {
+        "export_support_known": false
+      }
+    },
+    {
+      "id": "F018",
+      "scenario": "未提供",
+      "text": "不好用。",
+      "context": "没有具体任务、输入、输出或操作信息。",
+      "facts": {}
+    },
+    {
+      "id": "F019",
+      "scenario": "账号与额度",
+      "text": "页面提示额度不足，但我不知道额度怎么计算。",
+      "context": "该账号套餐、额度规则和已用量未提供。",
+      "facts": {}
+    },
+    {
+      "id": "F020",
+      "scenario": "文档摘要",
+      "text": "原文没有写发布日期，摘要却写了10月29日。",
+      "context": "原文未给发布日期，需保存输出并核查无依据补全。",
+      "facts": {
+        "source_has_date": false
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "G003",
+      "title": "原文明确负责人但输出遗漏",
+      "category": "输出质量",
+      "severity": "高",
+      "source_ids": [
+        "F006",
+        "F007"
+      ],
+      "reason": "原文已有分工，生成结果遗漏，需要与缺失输入的情况分开检查。",
+      "evidence": [
+        {
+          "record_id": "F006",
+          "quote": "原文明确写了小陈负责修改说明，纪要却没写负责人。"
+        },
+        {
+          "record_id": "F007",
+          "quote": "小林的任务负责人在原文里写得很清楚，生成后却漏掉了。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "保存原始记录与输出对照，检查输入范围，并请产品复测负责人遗漏。",
+      "missing_information": [
+        "原始输入片段",
+        "生成结果",
+        "使用端与版本"
+      ],
+      "needs_product_review": true,
+      "count": 2,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G011",
+      "title": "摘要无依据增加发布日期",
+      "category": "输出质量",
+      "severity": "高",
+      "source_ids": [
+        "F020"
+      ],
+      "reason": "原文未给日期，输出增加10月29日，可能影响用户判断，应优先核对。",
+      "evidence": [
+        {
+          "record_id": "F020",
+          "quote": "原文没有写发布日期，摘要却写了10月29日。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "保存原文与结果，删除无依据日期，加入缺失日期测试样例并复测。",
+      "missing_information": [
+        "原始材料",
+        "生成结果",
+        "使用版本"
+      ],
+      "needs_product_review": true,
+      "count": 1,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G001",
+      "title": "需要三条摘要的输入示例",
+      "category": "使用指引",
+      "severity": "中",
+      "source_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "reason": "三条记录的输入均没有明确输出约束，用户需要可复制示例。",
+      "evidence": [
+        {
+          "record_id": "F001",
+          "quote": "我只想要三条要点，但不知道在哪里写这个要求，希望有一个输入示例。"
+        },
+        {
+          "record_id": "F002",
+          "quote": "摘要太长了，我不知道怎么让它只写三条，能给一个示范吗？"
+        },
+        {
+          "record_id": "F003",
+          "quote": "第一次使用时不清楚如何指定三条要点，建议输入框旁放一个例子。"
+        }
+      ],
+      "faq_id": "FAQ001",
+      "suggestion": "由运营提供完整输入示例，说明用途、条数和检查要求，再收集试做反馈。",
+      "missing_information": [],
+      "needs_product_review": false,
+      "count": 3,
+      "suggested_owner": "运营部员工2（用户运营）",
+      "faq_answer": "提供原始材料，并说明用途、三条要点和需要保留的信息。生成后对照原文检查关键数字。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G002",
+      "title": "希望为缺失分工自动补负责人",
+      "category": "使用指引",
+      "severity": "中",
+      "source_ids": [
+        "F004",
+        "F005"
+      ],
+      "reason": "原文未确定负责人，现有业务规则要求缺失项待确认，优先解释该规则。",
+      "evidence": [
+        {
+          "record_id": "F004",
+          "quote": "原始记录没写谁负责，但我希望系统能直接补上负责人。"
+        },
+        {
+          "record_id": "F005",
+          "quote": "会议里没有定负责人，生成结果写待确认，为什么不能自动分配一个人？"
+        }
+      ],
+      "faq_id": "FAQ002",
+      "suggestion": "说明缺失分工处理方法，邀请用户补充已确定信息，再评估其他需求。",
+      "missing_information": [],
+      "needs_product_review": false,
+      "count": 2,
+      "suggested_owner": "运营部员工2（用户运营）",
+      "faq_answer": "提取原文明示的分工和时间，缺失字段标待确认，补充已确定的信息后再整理。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G004",
+      "title": "生成持续处理中未得到结果",
+      "category": "执行异常",
+      "severity": "中",
+      "source_ids": [
+        "F008",
+        "F009"
+      ],
+      "reason": "已有执行等待现象，报错、时间及等待时长缺失，根因待查。",
+      "evidence": [
+        {
+          "record_id": "F008",
+          "quote": "点击生成后一直显示处理中，没有拿到结果。"
+        },
+        {
+          "record_id": "F009",
+          "quote": "生成摘要一直转圈，结果没有出来。"
+        }
+      ],
+      "faq_id": "FAQ004",
+      "suggestion": "按异常信息清单收集记录，再交产品侧协调排查。",
+      "missing_information": [
+        "发生时间",
+        "等待时长",
+        "错误提示或任务状态",
+        "复现步骤"
+      ],
+      "needs_product_review": true,
+      "count": 2,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": "记录任务、使用环境、发生时间、等待时长、错误提示和复现步骤，保留输入及实际现象以便进一步核查。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G005",
+      "title": "12MB文件超过已知上传上限",
+      "category": "输入要求",
+      "severity": "中",
+      "source_ids": [
+        "F010",
+        "F011"
+      ],
+      "reason": "文件确认为12MB，知识材料明确单文件上限10MB，输入超出限制。",
+      "evidence": [
+        {
+          "record_id": "F010",
+          "quote": "我的文件是12MB，上传失败了，是不是系统坏了？"
+        },
+        {
+          "record_id": "F011",
+          "quote": "12MB的文件一直传不上去，希望有人告诉我是什么原因。"
+        }
+      ],
+      "faq_id": "FAQ003",
+      "suggestion": "解释当前文件大小限制，调整到符合要求后重试，并记录重试结果。",
+      "missing_information": [],
+      "needs_product_review": false,
+      "count": 2,
+      "suggested_owner": "运营实习生（先补输入说明）",
+      "faq_answer": "当前材料规定单文件上限10MB。先核对并调整文件到符合条件的范围，再重试；仍失败时补充异常信息。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G006",
+      "title": "明确要求表格但输出为段落",
+      "category": "输出质量",
+      "severity": "中",
+      "source_ids": [
+        "F012",
+        "F013"
+      ],
+      "reason": "输入已明确要求表格，输出格式偏离任务要求。",
+      "evidence": [
+        {
+          "record_id": "F012",
+          "quote": "我已经明确要求输出表格，但结果还是一大段文字。"
+        },
+        {
+          "record_id": "F013",
+          "quote": "提示里写了按表格整理，生成的纪要却没有表格。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "保留提示词和输出，补充字段示例，并复测是否稳定遵循格式。",
+      "missing_information": [
+        "原始提示词",
+        "输出样例",
+        "使用版本"
+      ],
+      "needs_product_review": true,
+      "count": 2,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G008",
+      "title": "Word导出入口与支持情况待确认",
+      "category": "信息不足",
+      "severity": "中",
+      "source_ids": [
+        "F016",
+        "F017"
+      ],
+      "reason": "两条反馈均寻找Word导出，现有材料没有确认该功能，需先核实支持范围。",
+      "evidence": [
+        {
+          "record_id": "F016",
+          "quote": "我找不到把纪要导出成Word的入口，能给操作说明吗？"
+        },
+        {
+          "record_id": "F017",
+          "quote": "生成后不知道在哪里下载Word版本，希望有指引。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "先核实当前端是否支持Word导出，再给对应路径或登记需求。",
+      "missing_information": [
+        "当前使用端与版本",
+        "Word导出支持范围"
+      ],
+      "needs_product_review": true,
+      "count": 2,
+      "suggested_owner": "运营实习生（补问后再分派）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G010",
+      "title": "额度不足但计费规则与用量未知",
+      "category": "信息不足",
+      "severity": "中",
+      "source_ids": [
+        "F019"
+      ],
+      "reason": "额度提示存在，账号套餐、规则和用量未提供，无法解释具体原因。",
+      "evidence": [
+        {
+          "record_id": "F019",
+          "quote": "页面提示额度不足，但我不知道额度怎么计算。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "收集必要账号状态和提示，核实规则后再说明额度计算及后续操作。",
+      "missing_information": [
+        "套餐",
+        "额度规则",
+        "已用量",
+        "提示信息"
+      ],
+      "needs_product_review": true,
+      "count": 1,
+      "suggested_owner": "运营实习生（补问后再分派）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G007",
+      "title": "希望增加批量处理文档能力",
+      "category": "功能需求",
+      "severity": "低",
+      "source_ids": [
+        "F014",
+        "F015"
+      ],
+      "reason": "用户明确提出批量处理需求，现有支持情况尚未确认。",
+      "evidence": [
+        {
+          "record_id": "F014",
+          "quote": "我希望一次处理多个文档，不用一个一个操作。"
+        },
+        {
+          "record_id": "F015",
+          "quote": "能不能增加批量处理材料的功能？逐份整理比较麻烦。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "了解文档数量、频率和当前操作成本，先确认能力，再交产品评估需求。",
+      "missing_information": [
+        "现有能力",
+        "典型文档数量",
+        "任务频率"
+      ],
+      "needs_product_review": true,
+      "count": 2,
+      "suggested_owner": "产品部员工1（需求评估）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G009",
+      "title": "反馈缺少具体任务与现象",
+      "category": "信息不足",
+      "severity": "低",
+      "source_ids": [
+        "F018"
+      ],
+      "reason": "只有笼统评价，无法判断任务或问题类型。",
+      "evidence": [
+        {
+          "record_id": "F018",
+          "quote": "不好用。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "询问想完成的任务、操作步骤和实际结果，取得信息后重新分类。",
+      "missing_information": [
+        "任务",
+        "输入",
+        "操作",
+        "实际结果"
+      ],
+      "needs_product_review": false,
+      "count": 1,
+      "suggested_owner": "运营实习生（补问后再分派）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    }
+  ]
+}

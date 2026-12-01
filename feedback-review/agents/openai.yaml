@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI反馈运营助手"
+  short_description: "整理用户反馈、关联FAQ并自动核对记录完整性，生成可追溯的问题清单与周报"
+  default_prompt: "请使用 $feedback-review 处理我提供的反馈，检查分类和归并，输出待人工复核的问题清单与周报。"

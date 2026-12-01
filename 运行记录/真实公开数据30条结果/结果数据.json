@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-02T00:48:19+08:00",
+  "input_digest": "1b434a0e715f5d19c3a71d8c5e32dc9a3a86f8d94c1bf67a3ffa3de4e50f6d42",
+  "analysis_digest": "c4062d1ace7d395843783e12b1829b3e130200af6879d3b1750facf488d5ee72",
+  "execution_mode": "agent_result",
+  "analyst": "Antigravity Agent (实时分析 Dify 30 条公开 Issue)",
+  "analysis_method": "agent",
+  "data_kind": "user_provided",
+  "reviewer": "",
+  "record_count": 30,
+  "group_count": 11,
+  "category_counts": {
+    "使用指引": 0,
+    "输入要求": 0,
+    "输出质量": 11,
+    "执行异常": 12,
+    "功能需求": 3,
+    "信息不足": 4
+  },
+  "review_counts": {
+    "pending": 11
+  },
+  "records": [
+    {
+      "id": "DIFY-47564",
+      "scenario": "CSV数据导入",
+      "text": "Evaluation CSV import silently swallows rows after an unclosed quote",
+      "context": "来源：GitHub langgenius/dify#47564（https://github.com/langgenius/dify/issues/47564），标签：无标签，创建时间：2026-12-01T15:44:49Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47562",
+      "scenario": "知识库管理",
+      "text": "Standalone Knowledge Retrieval tests ignore variables used in manual metadata filters",
+      "context": "来源：GitHub langgenius/dify#47562（https://github.com/langgenius/dify/issues/47562），标签：无标签，创建时间：2026-12-01T15:40:59Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47560",
+      "scenario": "CSV数据导入",
+      "text": "CSV imports silently shift rows into the wrong columns when the first record is wider than the header",
+      "context": "来源：GitHub langgenius/dify#47560（https://github.com/langgenius/dify/issues/47560），标签：无标签，创建时间：2026-12-01T15:30:16Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47553",
+      "scenario": "知识库管理",
+      "text": "KnowledgeFS upgrade cleanup removes uploads still referenced by chat attachments",
+      "context": "来源：GitHub langgenius/dify#47553（https://github.com/langgenius/dify/issues/47553），标签：无标签，创建时间：2026-12-01T12:14:38Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47550",
+      "scenario": "工作流与变量",
+      "text": "Restored workflow runs lose offloaded node outputs after orphan cleanup",
+      "context": "来源：GitHub langgenius/dify#47550（https://github.com/langgenius/dify/issues/47550），标签：无标签，创建时间：2026-12-01T11:58:20Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47543",
+      "scenario": "前端与控制台",
+      "text": "Console output after upgrading to 1.20.0 Unchecked runtime. lastError: Could not establish connection.Receiving end does not exist.",
+      "context": "来源：GitHub langgenius/dify#47543（https://github.com/langgenius/dify/issues/47543），标签：🐞 bug，创建时间：2026-12-01T10:51:22Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47530",
+      "scenario": "工作流与变量",
+      "text": "The new Agent cannot pass variables in the chatflow",
+      "context": "来源：GitHub langgenius/dify#47530（https://github.com/langgenius/dify/issues/47530），标签：🐞 bug，创建时间：2026-12-01T08:52:39Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47527",
+      "scenario": "工具与插件生态",
+      "text": "Custom tool import fails for valid Swagger 2.0 schemas with KeyError 'servers'",
+      "context": "来源：GitHub langgenius/dify#47527（https://github.com/langgenius/dify/issues/47527），标签：无标签，创建时间：2026-12-01T08:47:02Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47526",
+      "scenario": "工作流与变量",
+      "text": "Tool node run fails with \"value must be a list\" when an optional input is in variable mode with no variable selected",
+      "context": "来源：GitHub langgenius/dify#47526（https://github.com/langgenius/dify/issues/47526），标签：🐞 bug，创建时间：2026-12-01T08:46:04Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47512",
+      "scenario": "工具与插件生态",
+      "text": "Plugin endpoint list only displays the first 100 entries with no pagination",
+      "context": "来源：GitHub langgenius/dify#47512（https://github.com/langgenius/dify/issues/47512），标签：🐞 bug，创建时间：2026-12-01T06:02:17Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47507",
+      "scenario": "任务队列与稳定性",
+      "text": "Enqueuing a Celery task hangs for about 16 minutes after the Redis broker connection is dropped without being closed",
+      "context": "来源：GitHub langgenius/dify#47507（https://github.com/langgenius/dify/issues/47507），标签：🐞 bug，创建时间：2026-12-01T05:39:19Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47499",
+      "scenario": "工作流与变量",
+      "text": "Python Code node fails to start a single thread with sandbox 0.2.15 and no custom syscall list",
+      "context": "来源：GitHub langgenius/dify#47499（https://github.com/langgenius/dify/issues/47499），标签：🐞 bug，创建时间：2026-12-01T02:08:12Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47491",
+      "scenario": "知识库管理",
+      "text": "Knowledge base cleaner corrupts clickable images `[![alt](img)](link)` when \"Remove all URLs and email addresses\" is enabled",
+      "context": "来源：GitHub langgenius/dify#47491（https://github.com/langgenius/dify/issues/47491），标签：无标签，创建时间：2026-11-30T16:10:41Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47488",
+      "scenario": "CSV数据导入",
+      "text": "Annotation CSV import drops valid rows, or refuses a file within the limit, when some rows have an empty question or answer",
+      "context": "来源：GitHub langgenius/dify#47488（https://github.com/langgenius/dify/issues/47488），标签：🐞 bug，创建时间：2026-11-30T14:46:09Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47485",
+      "scenario": "前端与控制台",
+      "text": "[bug] Pagination says there are 3 rows, but returns 5 rows",
+      "context": "来源：GitHub langgenius/dify#47485（https://github.com/langgenius/dify/issues/47485），标签：🐞 bug，创建时间：2026-11-30T12:55:46Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47484",
+      "scenario": "工程与测试治理",
+      "text": "[Refactor/Chore] Align backend-code-review skill with api/AGENTS.md & code-review.instructions.md (missing API_SCHEMA_GUIDE, P3 policy drift, and stale icon path)",
+      "context": "来源：GitHub langgenius/dify#47484（https://github.com/langgenius/dify/issues/47484），标签：无标签，创建时间：2026-11-30T12:07:21Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47479",
+      "scenario": "工程与测试治理",
+      "text": "remove usage of `__new__` in code",
+      "context": "来源：GitHub langgenius/dify#47479（https://github.com/langgenius/dify/issues/47479），标签：good first issue，创建时间：2026-11-30T09:45:47Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47468",
+      "scenario": "产品功能需求",
+      "text": "Localize built-in emails across supported interface languages",
+      "context": "来源：GitHub langgenius/dify#47468（https://github.com/langgenius/dify/issues/47468），标签：💪 enhancement，创建时间：2026-11-30T08:13:37Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47454",
+      "scenario": "产品功能需求",
+      "text": "More conveniently replace the large language models used in each node of the work/chatflow.",
+      "context": "来源：GitHub langgenius/dify#47454（https://github.com/langgenius/dify/issues/47454），标签：💪 enhancement，创建时间：2026-11-30T02:58:17Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47434",
+      "scenario": "工程与测试治理",
+      "text": "Tracking issue: flaky tests that remove PRs from the merge queue",
+      "context": "来源：GitHub langgenius/dify#47434（https://github.com/langgenius/dify/issues/47434），标签：project#dify，创建时间：2026-11-30T01:21:03Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47427",
+      "scenario": "向量库检索与删除",
+      "text": "Qdrant: delete_by_metadata_field ignores group_id and can delete points from other datasets sharing the collection",
+      "context": "来源：GitHub langgenius/dify#47427（https://github.com/langgenius/dify/issues/47427），标签：🐞 bug，创建时间：2026-11-29T09:49:57Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47425",
+      "scenario": "向量库检索与删除",
+      "text": "Huawei Cloud: delete_by_metadata_field deletes other annotations whose id shares a token, and at most 10 documents",
+      "context": "来源：GitHub langgenius/dify#47425（https://github.com/langgenius/dify/issues/47425），标签：🐞 bug，创建时间：2026-11-29T07:17:16Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47423",
+      "scenario": "前端与控制台",
+      "text": "App metadata remains stale in Home recent apps after editing in Studio",
+      "context": "来源：GitHub langgenius/dify#47423（https://github.com/langgenius/dify/issues/47423），标签：无标签，创建时间：2026-11-29T02:37:12Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47417",
+      "scenario": "工程与测试治理",
+      "text": "[Refactor/Chore] Align api/AGENTS.md and Makefile make test with root AGENTS.md resource guardrail",
+      "context": "来源：GitHub langgenius/dify#47417（https://github.com/langgenius/dify/issues/47417），标签：无标签，创建时间：2026-11-28T14:46:33Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47410",
+      "scenario": "工作流与变量",
+      "text": "Renaming a chatflow conversation variable breaks every existing conversation",
+      "context": "来源：GitHub langgenius/dify#47410（https://github.com/langgenius/dify/issues/47410），标签：无标签，创建时间：2026-11-28T08:46:25Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47409",
+      "scenario": "Agent安全审核",
+      "text": "Agent apps with output moderation show the answer twice and never replace a flagged answer",
+      "context": "来源：GitHub langgenius/dify#47409（https://github.com/langgenius/dify/issues/47409），标签：无标签，创建时间：2026-11-28T08:46:23Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47403",
+      "scenario": "CLI工具",
+      "text": "difyctl emits buffered SSE events after Ctrl+C",
+      "context": "来源：GitHub langgenius/dify#47403（https://github.com/langgenius/dify/issues/47403），标签：无标签，创建时间：2026-11-27T17:06:37Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47400",
+      "scenario": "向量库检索与删除",
+      "text": "vdb-couchbase: document_ids_filter is ignored, so a restricted search still returns other documents",
+      "context": "来源：GitHub langgenius/dify#47400（https://github.com/langgenius/dify/issues/47400），标签：无标签，创建时间：2026-11-27T15:17:17Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47398",
+      "scenario": "向量库检索与删除",
+      "text": "vdb-lindorm: delete_by_metadata_field deletes only the first 10 documents of a matching set",
+      "context": "来源：GitHub langgenius/dify#47398（https://github.com/langgenius/dify/issues/47398），标签：无标签，创建时间：2026-11-27T14:46:58Z",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47395",
+      "scenario": "产品功能需求",
+      "text": "Feature: browser layer for agent apps (browser-use based)",
+      "context": "来源：GitHub langgenius/dify#47395（https://github.com/langgenius/dify/issues/47395），标签：无标签，创建时间：2026-11-27T12:32:25Z",
+      "facts": {}
+    }
+  ],
+  "groups": [
+    {
+      "id": "G005",
+      "title": "工作流/Chatflow 变量传递、重命名及节点执行异常",
+      "category": "执行异常",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47550",
+        "DIFY-47530",
+        "DIFY-47526",
+        "DIFY-47499",
+        "DIFY-47410"
+      ],
+      "reason": "涉及新 Agent 无法传参、重命名会话变量导致历史会话全部崩溃、孤儿清理丢失节点输出、Tool 节点可选变量报错及 Sandbox 线程启动失败，直接阻断核心编排链路。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47550",
+          "quote": "Restored workflow runs lose offloaded node outputs after orphan cleanup"
+        },
+        {
+          "record_id": "DIFY-47530",
+          "quote": "The new Agent cannot pass variables in the chatflow"
+        },
+        {
+          "record_id": "DIFY-47526",
+          "quote": "Tool node run fails with \"value must be a list\" when an optional input is in variable mode with no variable selected"
+        },
+        {
+          "record_id": "DIFY-47499",
+          "quote": "Python Code node fails to start a single thread with sandbox 0.2.15 and no custom syscall list"
+        },
+        {
+          "record_id": "DIFY-47410",
+          "quote": "Renaming a chatflow conversation variable breaks every existing conversation"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "按核心编排链路归口给工作流产品与研发团队，优先修复变量重命名破坏历史会话与 Agent 传参阻断问题。",
+      "missing_information": [
+        "工作流 DSL 导出文件与沙箱/运行日志"
+      ],
+      "needs_product_review": true,
+      "count": 5,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G001",
+      "title": "向量库元数据删除/过滤失效，存在跨知识库误删或越权检索风险",
+      "category": "输出质量",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47427",
+        "DIFY-47425",
+        "DIFY-47400",
+        "DIFY-47398"
+      ],
+      "reason": "Qdrant、Huawei Cloud、Couchbase、Lindorm 四个向量库适配器均出现元数据过滤或批量删除缺陷，部分情况会导致跨数据集误删或绕过限制返回其他文档。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47427",
+          "quote": "Qdrant: delete_by_metadata_field ignores group_id and can delete points from other datasets sharing the collection"
+        },
+        {
+          "record_id": "DIFY-47425",
+          "quote": "Huawei Cloud: delete_by_metadata_field deletes other annotations whose id shares a token, and at most 10 documents"
+        },
+        {
+          "record_id": "DIFY-47400",
+          "quote": "vdb-couchbase: document_ids_filter is ignored, so a restricted search still returns other documents"
+        },
+        {
+          "record_id": "DIFY-47398",
+          "quote": "vdb-lindorm: delete_by_metadata_field deletes only the first 10 documents of a matching set"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "立即升级为 P0/P1 安全与数据完整性缺陷，由产品与存储研发统一审计全部向量库适配器的 delete_by_metadata_field 与 filter 逻辑。",
+      "missing_information": [
+        "各向量库受影响的线上版本范围与最小复现步骤"
+      ],
+      "needs_product_review": true,
+      "count": 4,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G002",
+      "title": "CSV 导入静默丢行、错列或误拒合规文件",
+      "category": "输出质量",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47564",
+        "DIFY-47560",
+        "DIFY-47488"
+      ],
+      "reason": "评测与标注 CSV 导入在遇到未闭合引号、超宽首行或空问答行时静默吞行、错列或错误拒绝文件，直接破坏评测与标注数据准确性。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47564",
+          "quote": "Evaluation CSV import silently swallows rows after an unclosed quote"
+        },
+        {
+          "record_id": "DIFY-47560",
+          "quote": "CSV imports silently shift rows into the wrong columns when the first record is wider than the header"
+        },
+        {
+          "record_id": "DIFY-47488",
+          "quote": "Annotation CSV import drops valid rows, or refuses a file within the limit, when some rows have an empty question or answer"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "推动产品与研发统一 CSV 解析校验规范，对异常行给出显式报错与行号提示，禁止静默丢弃数据。",
+      "missing_information": [
+        "触发问题的示例 CSV 文件与导入接口日志"
+      ],
+      "needs_product_review": true,
+      "count": 3,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G003",
+      "title": "知识库清理/清洗误删附件或破坏图片链接，独立检索测试忽略变量",
+      "category": "输出质量",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47553",
+        "DIFY-47491",
+        "DIFY-47562"
+      ],
+      "reason": "KnowledgeFS 升级清理误删仍在对话中引用的附件、清洗规则破坏 Markdown 可点击图片，且独立检索测试忽略手动元数据过滤中的变量。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47553",
+          "quote": "KnowledgeFS upgrade cleanup removes uploads still referenced by chat attachments"
+        },
+        {
+          "record_id": "DIFY-47491",
+          "quote": "Knowledge base cleaner corrupts clickable images `[![alt](img)](link)` when \"Remove all URLs and email addresses\" is enabled"
+        },
+        {
+          "record_id": "DIFY-47562",
+          "quote": "Standalone Knowledge Retrieval tests ignore variables used in manual metadata filters"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "拆分跟进：附件误删需立即阻断升级清理风险；Markdown 图片清洗与检索测试变量问题纳入近期迭代修复。",
+      "missing_information": [
+        "KnowledgeFS 升级脚本环境信息与受影响附件规模"
+      ],
+      "needs_product_review": true,
+      "count": 3,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G004",
+      "title": "Agent 输出审核失效且重复展示回答，存在合规风险",
+      "category": "输出质量",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47409"
+      ],
+      "reason": "开启输出审核的 Agent 应用既重复输出回答，又未能替换被标记的违规内容，直接影响内容安全防线。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47409",
+          "quote": "Agent apps with output moderation show the answer twice and never replace a flagged answer"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "作为高优先级内容安全缺陷交产品与后端排查流式输出与审核拦截的衔接逻辑。",
+      "missing_information": [
+        "使用的审核插件类型与模型流式响应抓包"
+      ],
+      "needs_product_review": true,
+      "count": 1,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G006",
+      "title": "Redis 断连后 Celery 入队阻塞约 16 分钟",
+      "category": "执行异常",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47507"
+      ],
+      "reason": "Redis 连接异常断开未关闭时任务入队长时间挂起，严重影响高并发或不稳定网络下的线上可用性。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47507",
+          "quote": "Enqueuing a Celery task hangs for about 16 minutes after the Redis broker connection is dropped without being closed"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "转交后端基础架构排查 Celery/Redis 超时与心跳重连参数配置。",
+      "missing_information": [
+        "Redis 部署模式与当前超时配置"
+      ],
+      "needs_product_review": true,
+      "count": 1,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G008",
+      "title": "前端升级报错、分页计数不准及首页元数据缓存陈旧",
+      "category": "执行异常",
+      "severity": "中",
+      "source_ids": [
+        "DIFY-47543",
+        "DIFY-47485",
+        "DIFY-47423"
+      ],
+      "reason": "升级 1.20.0 后控制台报错、分页显示 3 条却返回 5 条、Studio 修改应用后首页最近列表信息未刷新，影响日常操作体验。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47543",
+          "quote": "Console output after upgrading to 1.20.0 Unchecked runtime. lastError: Could not establish connection.Receiving end does not exist."
+        },
+        {
+          "record_id": "DIFY-47485",
+          "quote": "[bug] Pagination says there are 3 rows, but returns 5 rows"
+        },
+        {
+          "record_id": "DIFY-47423",
+          "quote": "App metadata remains stale in Home recent apps after editing in Studio"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "汇总给前端与接口团队排查缓存失效与分页统计口径，并确认控制台报错是否受浏览器扩展影响。",
+      "missing_information": [
+        "浏览器版本、已装扩展及对应接口响应体"
+      ],
+      "needs_product_review": true,
+      "count": 3,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G010",
+      "title": "高频产品增强需求：工作流批量换模型、邮件多语言与 Agent 浏览器层",
+      "category": "功能需求",
+      "severity": "中",
+      "source_ids": [
+        "DIFY-47468",
+        "DIFY-47454",
+        "DIFY-47395"
+      ],
+      "reason": "用户明确提出三项产品演进需求：更方便地批量替换工作流节点模型、内置邮件多语言本地化、为 Agent 增加基于 browser-use 的浏览器层。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47468",
+          "quote": "Localize built-in emails across supported interface languages"
+        },
+        {
+          "record_id": "DIFY-47454",
+          "quote": "More conveniently replace the large language models used in each node of the work/chatflow."
+        },
+        {
+          "record_id": "DIFY-47395",
+          "quote": "Feature: browser layer for agent apps (browser-use based)"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "纳入产品需求池评估优先级，其中“工作流节点批量替换模型”对运营与开发者日常提效价值最高，建议优先调研。",
+      "missing_information": [
+        "社区点赞数与企业客户需求频次统计"
+      ],
+      "needs_product_review": true,
+      "count": 3,
+      "suggested_owner": "产品部员工1（需求评估）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G007",
+      "title": "自定义工具 Swagger 2.0 导入报错与插件端点列表缺少分页",
+      "category": "执行异常",
+      "severity": "中",
+      "source_ids": [
+        "DIFY-47527",
+        "DIFY-47512"
+      ],
+      "reason": "合法 Swagger 2.0 Schema 导入报 KeyError，且插件端点列表仅展示前 100 条无分页，影响插件与工具生态接入。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47527",
+          "quote": "Custom tool import fails for valid Swagger 2.0 schemas with KeyError 'servers'"
+        },
+        {
+          "record_id": "DIFY-47512",
+          "quote": "Plugin endpoint list only displays the first 100 entries with no pagination"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "补齐 Swagger 2.0 兼容转换逻辑，并为插件端点列表增加分页与检索能力。",
+      "missing_information": [
+        "触发报错的 Swagger 2.0 脱敏样例"
+      ],
+      "needs_product_review": true,
+      "count": 2,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G011",
+      "title": "内部工程规范、测试稳定性与代码重构任务（非终端用户反馈）",
+      "category": "信息不足",
+      "severity": "低",
+      "source_ids": [
+        "DIFY-47484",
+        "DIFY-47479",
+        "DIFY-47434",
+        "DIFY-47417"
+      ],
+      "reason": "四条 Issue 均属于仓库内部 AGENTS.md 对齐、CI 脆弱测试跟踪及 __new__ 重构，不属于终端用户产品反馈，需在运营汇总中过滤分流。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47484",
+          "quote": "[Refactor/Chore] Align backend-code-review skill with api/AGENTS.md & code-review.instructions.md (missing API_SCHEMA_GUIDE, P3 policy drift, and stale icon path)"
+        },
+        {
+          "record_id": "DIFY-47479",
+          "quote": "remove usage of `__new__` in code"
+        },
+        {
+          "record_id": "DIFY-47434",
+          "quote": "Tracking issue: flaky tests that remove PRs from the merge queue"
+        },
+        {
+          "record_id": "DIFY-47417",
+          "quote": "[Refactor/Chore] Align api/AGENTS.md and Makefile make test with root AGENTS.md resource guardrail"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "在运营周报中与终端用户反馈隔离，直接留给研发工程团队内部看板跟踪。",
+      "missing_information": [
+        "无需向用户补问，建议后续在数据接入层按标签自动过滤 Chore/Tracking 类 Issue"
+      ],
+      "needs_product_review": false,
+      "count": 4,
+      "suggested_owner": "运营实习生（补问后再分派）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G009",
+      "title": "difyctl 在 Ctrl+C 中断后仍输出缓冲 SSE 事件",
+      "category": "执行异常",
+      "severity": "低",
+      "source_ids": [
+        "DIFY-47403"
+      ],
+      "reason": "命令行工具中断信号处理不够干净，影响 CLI 开发者使用体验，但不影响核心业务数据。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47403",
+          "quote": "difyctl emits buffered SSE events after Ctrl+C"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "转交 CLI 维护者优化中断信号与输出缓冲清理逻辑。",
+      "missing_information": [
+        "操作系统与终端环境信息"
+      ],
+      "needs_product_review": false,
+      "count": 1,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    }
+  ]
+}

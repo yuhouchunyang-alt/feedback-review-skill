@@ -1,0 +1,62 @@
+{
+  "input_digest": "1b434a0e715f5d19c3a71d8c5e32dc9a3a86f8d94c1bf67a3ffa3de4e50f6d42",
+  "analysis_digest": "c4062d1ace7d395843783e12b1829b3e130200af6879d3b1750facf488d5ee72",
+  "reviewer": "",
+  "decisions": [
+    {
+      "group_id": "G001",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G002",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G003",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G004",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G005",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G006",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G007",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G008",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G009",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G010",
+      "decision": "pending",
+      "note": ""
+    },
+    {
+      "group_id": "G011",
+      "decision": "pending",
+      "note": ""
+    }
+  ]
+}
