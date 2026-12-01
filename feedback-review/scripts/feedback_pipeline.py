@@ -317,6 +317,7 @@ def render_reports(bundle, analysis, review=None, execution_mode="agent_result")
     analysis_digest = hashlib.sha256(dump_json(analysis).encode("utf-8")).hexdigest()
     result = {
         "schema_version": SCHEMA_VERSION, "created_at": timestamp(),
+        "dataset_name": bundle["dataset"]["dataset_name"],
         "input_digest": bundle["input_digest"], "analysis_digest": analysis_digest,
         "execution_mode": execution_mode, "analyst": analysis["analyst"],
         "analysis_method": analysis["analysis_method"], "data_kind": bundle["dataset"]["data_kind"],
@@ -337,12 +338,28 @@ def render_reports(bundle, analysis, review=None, execution_mode="agent_result")
         "reviewer": reviewer,
         "decisions": [{"group_id": gid, **state} for gid, state in review_state.items()],
     }
-    return {
+    outputs = {
         "问题清单.md": "\n".join(lines) + "\n",
         "反馈周报.md": "\n".join(weekly),
         "结果数据.json": dump_json(result), "核验报告.json": dump_json(audit),
         "人工复核.json": dump_json(review_file),
     }
+    viewer_tpl = ROOT.parent / "report_viewer.html"
+    if viewer_tpl.exists():
+        tpl_text = viewer_tpl.read_text(encoding="utf-8")
+        d_start, d_end = "/*__DATA_START__*/", "/*__DATA_END__*/"
+        a_start, a_end = "/*__AUDIT_START__*/", "/*__AUDIT_END__*/"
+        if d_start in tpl_text and d_end in tpl_text and a_start in tpl_text and a_end in tpl_text:
+            tpl_text = (
+                tpl_text.split(d_start, 1)[0] + d_start + dump_json(result).strip() + d_end
+                + tpl_text.split(d_end, 1)[1]
+            )
+            tpl_text = (
+                tpl_text.split(a_start, 1)[0] + a_start + dump_json(audit).strip() + a_end
+                + tpl_text.split(a_end, 1)[1]
+            )
+            outputs["可视化报告.html"] = tpl_text
+    return outputs
 
 
 def main():

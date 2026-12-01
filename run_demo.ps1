@@ -1,4 +1,4 @@
-param([switch]$NoOpen)
+﻿param([switch]$NoOpen)
 $ErrorActionPreference = 'Stop'
 
 $pythonCommand = Get-Command python -ErrorAction SilentlyContinue
@@ -21,5 +21,10 @@ Write-Host ''
 Write-Host 'Saved AI analysis was revalidated. A new output folder was created.'
 Write-Host $outputPath
 if (-not $NoOpen) {
-    Invoke-Item -LiteralPath $outputPath
+    $viewerPath = Join-Path $outputPath '可视化报告.html'
+    if (Test-Path -LiteralPath $viewerPath) {
+        Invoke-Item -LiteralPath $viewerPath
+    } else {
+        Invoke-Item -LiteralPath $outputPath
+    }
 }
