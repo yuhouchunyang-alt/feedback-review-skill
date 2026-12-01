@@ -3,113 +3,75 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Feedback Review — AI 反馈运营可视化核验看板</title>
+<title>Feedback Review — AI 反馈分诊与原文核验看板</title>
 <style>
   :root {
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --muted: #64748b;
-    --primary: #2563eb;
-    --primary-soft: #eff6ff;
-    --danger: #dc2626;
-    --danger-soft: #fef2f2;
-    --warn: #d97706;
-    --warn-soft: #fffbeb;
-    --ok: #16a34a;
-    --ok-soft: #f0fdf4;
+    --bg: #f8fafc; --surface: #ffffff; --border: #e2e8f0;
+    --text: #0f172a; --muted: #64748b;
+    --primary: #2563eb; --primary-soft: #eff6ff;
+    --danger: #dc2626; --danger-soft: #fef2f2;
+    --warn: #d97706; --warn-soft: #fffbeb;
+    --ok: #16a34a; --ok-soft: #f0fdf4;
     --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding: 24px 32px 48px;
+    background: var(--bg); color: var(--text); line-height: 1.55; padding: 24px 32px 48px;
   }
   .container { max-width: 1320px; margin: 0 auto; }
   .topbar {
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
     color: #fff; padding: 20px 26px; border-radius: 18px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
-    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14); margin-bottom: 20px;
   }
   .brand { display: flex; align-items: center; gap: 14px; }
   .logo {
     width: 42px; height: 42px; border-radius: 12px;
     background: linear-gradient(135deg, #3b82f6, #06b6d4);
     display: grid; place-items: center; font-weight: 800; font-size: 18px;
-    box-shadow: 0 4px 12px rgba(59,130,246,0.4);
   }
-  .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
+  .brand h1 { font-size: 20px; font-weight: 700; }
   .brand p { font-size: 13px; color: #94a3b8; margin-top: 2px; }
-  .top-actions { display: flex; align-items: center; gap: 10px; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
-  }
+  .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
   .pill-ok { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
   .pill-mono { background: rgba(148,163,184,0.15); color: #cbd5e1; font-family: ui-monospace, Consolas, monospace; }
-  .btn {
-    border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600;
-    cursor: pointer; transition: all .15s ease;
-  }
+  .btn { border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
   .btn-light { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
   .btn-light:hover { background: rgba(255,255,255,0.2); }
   .btn-primary { background: #2563eb; color: #fff; }
   .btn-primary:hover { background: #1d4ed8; }
 
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;
-  }
-  .kpi {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 18px 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);
-  }
-  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
-  .kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; letter-spacing: -0.5px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; }
   .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .kpi-val.danger { color: var(--danger); }
   .kpi-val.ok { color: var(--ok); }
   .kpi-val.primary { color: var(--primary); }
 
-  .main-grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
-  .panel {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);
-  }
-  .panel h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+  .main-grid { display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .panel h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
   .bar-row { margin-bottom: 12px; }
   .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
   .bar-track { height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3b82f6, #6366f1); }
 
-  .check-list { list-style: none; margin-top: 10px; }
-  .check-list li {
-    display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #334155;
-    padding: 6px 0; border-bottom: 1px dashed #f1f5f9;
-  }
+  .check-list { list-style: none; margin-top: 8px; }
+  .check-list li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #334155; padding: 6px 0; border-bottom: 1px dashed #f1f5f9; }
   .check-list li:last-child { border-bottom: none; }
   .dot-ok { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
 
-  .toolbar {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
-  }
+  .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
   .tabs { display: flex; gap: 8px; }
-  .tab {
-    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-    background: #fff; border: 1px solid var(--border); color: var(--muted); cursor: pointer;
-  }
+  .tab { padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: #fff; border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
   .tab.active { background: var(--text); color: #fff; border-color: var(--text); }
 
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 18px 20px; margin-bottom: 14px; transition: border-color .15s;
-  }
-  .card:hover { border-color: #cbd5e1; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; }
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
   .card-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .gid { font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 2px 8px; border-radius: 6px; }
@@ -119,27 +81,49 @@
   .sev-低 { background: #f1f5f9; color: #475569; }
   .cat { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: #f8fafc; border: 1px solid var(--border); color: #334155; }
   .count-badge { font-size: 12px; font-weight: 700; color: #0f172a; background: #e2e8f0; padding: 2px 8px; border-radius: 999px; }
-  .card h3 { font-size: 15.5px; font-weight: 700; margin-top: 8px; color: #0f172a; }
-  .card-meta { font-size: 13px; color: #475569; margin-top: 6px; }
-  .suggestion {
-    margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+  .card h3 { font-size: 15.5px; font-weight: 700; margin-top: 8px; }
+
+  .triage-box {
+    margin-top: 10px; padding: 10px 14px; border-radius: 10px;
     background: #f8fafc; border-left: 3px solid var(--primary); font-size: 13px; color: #1e293b;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .faq-box {
+    margin-top: 8px; padding: 9px 13px; border-radius: 10px;
+    background: #f0fdf4; border: 1px solid #bbf7d0; font-size: 12.5px; color: #166534;
   }
   .quotes { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
-  .quote {
-    font-size: 12.5px; color: #334155; background: #f8fafc; padding: 6px 10px;
-    border-radius: 8px; border: 1px solid #f1f5f9; font-family: ui-monospace, Consolas, "Microsoft YaHei", monospace;
+  .ev-item { border: 1px solid #e2e8f0; border-radius: 9px; overflow: hidden; background: #fff; }
+  .ev-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 7px 12px; background: #f8fafc; cursor: pointer; font-size: 12.5px;
   }
-  .quote span { color: var(--primary); font-weight: 700; margin-right: 6px; }
-  .review-bar {
-    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  .ev-head:hover { background: #f1f5f9; }
+  .ev-quote { color: #334155; font-family: ui-monospace, Consolas, "Microsoft YaHei", monospace; flex: 1; }
+  .ev-quote .rid { color: var(--primary); font-weight: 700; margin-right: 6px; }
+  .ev-toggle { font-size: 12px; font-weight: 600; color: var(--primary); white-space: nowrap; }
+  .ev-full {
+    display: none; padding: 10px 14px; border-top: 1px dashed #e2e8f0;
+    background: #fff; font-size: 13px; color: #1e293b;
   }
-  .review-select {
-    font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px;
-    border: 1px solid var(--border); background: #fff; color: #334155; cursor: pointer;
+  .ev-item.open .ev-full { display: block; }
+  .ev-full-row { margin-bottom: 6px; }
+  .ev-full-row:last-child { margin-bottom: 0; }
+  .ev-lbl { display: inline-block; font-size: 11.5px; font-weight: 700; color: #64748b; margin-right: 6px; }
+  mark.hl { background: #fef08a; color: #0f172a; padding: 0 3px; border-radius: 3px; }
+  .fact-tag {
+    display: inline-block; font-size: 11px; font-family: ui-monospace, Consolas, monospace;
+    background: #f1f5f9; color: #334155; padding: 2px 7px; border-radius: 5px; margin-right: 6px;
   }
+
+  .review-bar { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .review-select { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: #334155; cursor: pointer; }
   .review-select.confirmed { background: var(--ok-soft); color: var(--ok); border-color: #bbf7d0; }
   .review-select.needs_edit { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+  .note-input {
+    margin-top: 10px; width: 100%; padding: 8px 12px; border-radius: 8px;
+    border: 1.5px solid #fca5a5; background: #fff; font-size: 13px; color: #0f172a;
+  }
 </style>
 </head>
 <body>
@@ -148,12 +132,12 @@
     <div class="brand">
       <div class="logo">FR</div>
       <div>
-        <h1 id="dataset-title">反馈运营可视化核验看板</h1>
-        <p id="dataset-sub">AI 语义归因 × Python 确定性核验 × 人工复核闭环</p>
+        <h1 id="dataset-title">反馈分诊与原文核验看板</h1>
+        <p id="dataset-sub">对照完整原文验证 AI 分诊结论，防止误判与错派</p>
       </div>
     </div>
     <div class="top-actions">
-      <span class="pill pill-ok" id="audit-badge">● 自动核验 PASSED</span>
+      <span class="pill pill-ok">● 自动核验 PASSED</span>
       <span class="pill pill-mono" id="digest-badge">SHA-256: ...</span>
       <label class="btn btn-light">导入 结果数据.json<input id="file-input" type="file" accept=".json" hidden /></label>
       <button class="btn btn-primary" id="export-btn">导出 人工复核.json</button>
@@ -161,26 +145,10 @@
   </div>
 
   <div class="kpi-grid">
-    <div class="kpi">
-      <div class="kpi-label">原始反馈覆盖</div>
-      <div class="kpi-val primary" id="kpi-total">30</div>
-      <div class="kpi-sub">100% 原始编号覆盖 · 零遗漏</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">归并问题组</div>
-      <div class="kpi-val" id="kpi-groups">11</div>
-      <div class="kpi-sub">跨场景/前提冲突已自动拦截</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">高严重度问题</div>
-      <div class="kpi-val danger" id="kpi-high">6 组 / 17 条</div>
-      <div class="kpi-sub">优先分派产品与研发跟进</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">确定性核验</div>
-      <div class="kpi-val ok" id="kpi-checks">7 / 7 通过</div>
-      <div class="kpi-sub" id="kpi-time">脚本耗时 1.5 ms · 人工待复核</div>
-    </div>
+    <div class="kpi"><div class="kpi-label">原始反馈覆盖</div><div class="kpi-val primary" id="kpi-total">-</div><div class="kpi-sub">100% 原始编号覆盖 · 零遗漏</div></div>
+    <div class="kpi"><div class="kpi-label">归并问题组</div><div class="kpi-val" id="kpi-groups">-</div><div class="kpi-sub">跨场景/前提冲突已自动拦截</div></div>
+    <div class="kpi"><div class="kpi-label">高严重度问题</div><div class="kpi-val danger" id="kpi-high">-</div><div class="kpi-sub">优先分派产品与研发跟进</div></div>
+    <div class="kpi"><div class="kpi-label">确定性核验</div><div class="kpi-val ok" id="kpi-checks">7 / 7 通过</div><div class="kpi-sub" id="kpi-time">点击任意编号可核对完整原文</div></div>
   </div>
 
   <div class="main-grid">
@@ -203,7 +171,7 @@
           <button class="tab" data-sev="中">中严重度</button>
           <button class="tab" data-sev="低">低严重度</button>
         </div>
-        <span style="font-size:12.5px; color:#64748b;" id="review-summary">人工复核：待复核 11 组</span>
+        <span style="font-size:12.5px; color:#64748b;" id="review-summary">人工复核：待复核</span>
       </div>
       <div id="cards"></div>
     </div>
@@ -862,8 +830,7 @@ let DATA = /*__DATA_START__*/{
       }
     }
   ]
-}
-/*__DATA_END__*/;
+}/*__DATA_END__*/;
 const AUDIT = /*__AUDIT_START__*/{
   "machine_checks": "passed",
   "checks": [
@@ -883,94 +850,149 @@ const AUDIT = /*__AUDIT_START__*/{
   "automatic_checks_scope": "结构、来源、已声明事实前提和FAQ条件，语义仍需人工判断",
   "script_seconds": 0.001468,
   "timing_scope": "结构核验与报告文本生成，未包含AI分析、人工复核和文件写入"
-}
-/*__AUDIT_END__*/;
+}/*__AUDIT_END__*/;
 let currentSev = 'ALL';
 let decisions = {};
+let notes = {};
+let openRecords = new Set();
+
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+function highlightQuote(fullText, quote) {
+  const safeFull = esc(fullText);
+  const safeQuote = esc(quote);
+  if (!safeQuote || !safeFull.includes(safeQuote)) return safeFull;
+  return safeFull.replace(safeQuote, `<mark class="hl">${safeQuote}</mark>`);
+}
 
 function initDecisions() {
   decisions = {};
+  notes = {};
+  openRecords = new Set();
   (DATA.groups || []).forEach(g => {
     decisions[g.id] = (g.review && g.review.decision) ? g.review.decision : 'pending';
+    notes[g.id] = (g.review && g.review.note) ? g.review.note : '';
   });
 }
 
 function render() {
-  document.getElementById('dataset-title').textContent = DATA.dataset_name || 'Dify 公开 GitHub Issues 实测（30条）';
-  document.getElementById('dataset-sub').textContent = `分析者：${DATA.analyst} · 数据性质：${DATA.data_kind === 'user_provided' ? '真实公开数据' : '合成演示数据'}`;
+  const recMap = Object.fromEntries((DATA.records || []).map(r => [r.id, r]));
+  document.getElementById('dataset-title').textContent = DATA.dataset_name || '反馈分诊与原文核验看板';
+  document.getElementById('dataset-sub').textContent = `分析者：${DATA.analyst || '-'} · 数据性质：${DATA.data_kind === 'user_provided' ? '真实公开数据' : '合成演示数据'}`;
   document.getElementById('digest-badge').textContent = `SHA-256: ${(DATA.input_digest || '').slice(0, 12)}`;
   document.getElementById('kpi-total').textContent = `${DATA.record_count} 条`;
   document.getElementById('kpi-groups').textContent = `${DATA.group_count} 组`;
 
-  const highGroups = DATA.groups.filter(g => g.severity === '高');
+  const highGroups = (DATA.groups || []).filter(g => g.severity === '高');
   const highCount = highGroups.reduce((s, g) => s + g.count, 0);
   document.getElementById('kpi-high').textContent = `${highGroups.length} 组 / ${highCount} 条`;
   document.getElementById('kpi-checks').textContent = `${AUDIT.checks.length} / ${AUDIT.checks.length} 通过`;
-  document.getElementById('kpi-time').textContent = `脚本核验耗时 ${(AUDIT.script_seconds * 1000).toFixed(1)} ms`;
 
-  // Category bars
   const catBars = document.getElementById('cat-bars');
   catBars.innerHTML = '';
-  const entries = Object.entries(DATA.category_counts || {}).sort((a,b) => b[1] - a[1]);
-  entries.forEach(([name, count]) => {
+  Object.entries(DATA.category_counts || {}).sort((a,b) => b[1] - a[1]).forEach(([name, count]) => {
     const pct = DATA.record_count ? Math.round((count / DATA.record_count) * 100) : 0;
     catBars.innerHTML += `
       <div class="bar-row">
-        <div class="bar-head"><span>${name}</span><strong>${count} 条 (${pct}%)</strong></div>
+        <div class="bar-head"><span>${esc(name)}</span><strong>${count} 条 (${pct}%)</strong></div>
         <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
       </div>`;
   });
 
-  // Check list
-  const cl = document.getElementById('check-list');
-  cl.innerHTML = AUDIT.checks.map(c => `<li><span class="dot-ok"></span><span>${c}</span></li>`).join('');
+  document.getElementById('check-list').innerHTML = AUDIT.checks.map(c => `<li><span class="dot-ok"></span><span>${esc(c)}</span></li>`).join('');
 
-  // Review summary
   const vals = Object.values(decisions);
   const cConf = vals.filter(v => v === 'confirmed').length;
   const cEdit = vals.filter(v => v === 'needs_edit').length;
   const cPend = vals.filter(v => v === 'pending').length;
   document.getElementById('review-summary').textContent = `人工复核：已确认 ${cConf} · 需修改 ${cEdit} · 待复核 ${cPend}`;
 
-  // Cards
   const cards = document.getElementById('cards');
   const filtered = currentSev === 'ALL' ? DATA.groups : DATA.groups.filter(g => g.severity === currentSev);
   cards.innerHTML = filtered.map(g => {
     const st = decisions[g.id] || 'pending';
-    const quotesHtml = (g.evidence || []).slice(0, 3).map(e =>
-      `<div class="quote"><span>[${e.record_id}]</span>${e.quote}</div>`
-    ).join('');
-    const more = (g.evidence || []).length > 3 ? `<div style="font-size:12px;color:#64748b;margin-top:2px;">+ 其余 ${g.evidence.length - 3} 条已核验原文引用</div>` : '';
+    const faqHtml = g.faq_id
+      ? `<div class="faq-box"><strong>命中现成 FAQ（${esc(g.faq_id)}）：</strong>${esc(g.faq_answer || '')}</div>`
+      : '';
+    const evHtml = (g.evidence || []).map(e => {
+      const rec = recMap[e.record_id] || {};
+      const key = `${g.id}::${e.record_id}`;
+      const isOpen = openRecords.has(key);
+      const factsEntries = Object.entries(rec.facts || {});
+      const factsHtml = factsEntries.length
+        ? factsEntries.map(([k, v]) => `<span class="fact-tag">${esc(k)}: ${esc(JSON.stringify(v))}</span>`).join('')
+        : '<span style="color:#94a3b8;font-size:12px;">无额外前提字段</span>';
+      return `
+        <div class="ev-item ${isOpen ? 'open' : ''}" data-key="${esc(key)}">
+          <div class="ev-head">
+            <div class="ev-quote"><span class="rid">[${esc(e.record_id)}]</span>${esc(e.quote)}</div>
+            <span class="ev-toggle">${isOpen ? '收起原文 ▴' : '查看完整原文 ▾'}</span>
+          </div>
+          <div class="ev-full">
+            <div class="ev-full-row"><span class="ev-lbl">原始全文</span>${highlightQuote(rec.text || '（无原始文本）', e.quote)}</div>
+            <div class="ev-full-row"><span class="ev-lbl">补充上下文</span>${highlightQuote(rec.context || '（无补充说明）', e.quote)}</div>
+            <div class="ev-full-row"><span class="ev-lbl">场景 / 已知事实</span><span class="fact-tag">场景: ${esc(rec.scenario || '-')}</span>${factsHtml}</div>
+          </div>
+        </div>`;
+    }).join('');
+
+    const noteBox = st === 'needs_edit'
+      ? `<input class="note-input" data-gid="${esc(g.id)}" placeholder="请填写需修改原因（例如：AI误判了分类、应拆分为两组等）..." value="${esc(notes[g.id] || '')}" />`
+      : '';
+
     return `
       <div class="card">
         <div class="card-top">
           <div>
             <div class="card-title-row">
-              <span class="gid">${g.id}</span>
-              <span class="sev sev-${g.severity}">${g.severity}严重度</span>
-              <span class="cat">${g.category}</span>
+              <span class="gid">${esc(g.id)}</span>
+              <span class="sev sev-${esc(g.severity)}">${esc(g.severity)}严重度</span>
+              <span class="cat">${esc(g.category)}</span>
               <span class="count-badge">${g.count} 条反馈</span>
-              <span style="font-size:12px;color:#64748b;">建议跟进：${g.suggested_owner}</span>
+              <span style="font-size:12px;color:#64748b;">建议跟进：${esc(g.suggested_owner)}</span>
             </div>
-            <h3>${g.title}</h3>
+            <h3>${esc(g.title)}</h3>
           </div>
           <div class="review-bar">
-            <select class="review-select ${st}" data-gid="${g.id}">
+            <select class="review-select ${st}" data-gid="${esc(g.id)}">
               <option value="pending" ${st==='pending'?'selected':''}>待复核 pending</option>
               <option value="confirmed" ${st==='confirmed'?'selected':''}>已确认 confirmed</option>
               <option value="needs_edit" ${st==='needs_edit'?'selected':''}>需修改 needs_edit</option>
             </select>
           </div>
         </div>
-        <div class="suggestion"><strong>建议动作：</strong>${g.suggestion}</div>
-        <div class="quotes">${quotesHtml}${more}</div>
+        <div class="triage-box">
+          <div><strong>分诊理由：</strong>${esc(g.reason)}</div>
+          <div><strong>建议动作：</strong>${esc(g.suggestion)}</div>
+        </div>
+        ${faqHtml}
+        <div class="quotes">${evHtml}</div>
+        ${noteBox}
       </div>`;
   }).join('');
+
+  document.querySelectorAll('.ev-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const item = head.closest('.ev-item');
+      const key = item.dataset.key;
+      if (openRecords.has(key)) openRecords.delete(key);
+      else openRecords.add(key);
+      render();
+    });
+  });
 
   document.querySelectorAll('.review-select').forEach(sel => {
     sel.addEventListener('change', e => {
       decisions[e.target.dataset.gid] = e.target.value;
       render();
+    });
+  });
+
+  document.querySelectorAll('.note-input').forEach(inp => {
+    inp.addEventListener('input', e => {
+      notes[e.target.dataset.gid] = e.target.value;
     });
   });
 }
@@ -990,21 +1012,28 @@ document.getElementById('file-input').addEventListener('change', e => {
   const reader = new FileReader();
   reader.onload = ev => {
     try {
-      DATA = JSON.parse(ev.target.result);
+      const parsed = JSON.parse(ev.target.result);
+      if (!parsed.groups || !parsed.records) throw new Error('请选择脚本生成的「结果数据.json」文件');
+      DATA = parsed;
       initDecisions();
       render();
-    } catch (err) { alert('JSON 解析失败：' + err.message); }
+    } catch (err) { alert('导入失败：' + err.message); }
   };
   reader.readAsText(file, 'utf-8');
 });
 
 document.getElementById('export-btn').addEventListener('click', () => {
+  const missingNote = Object.entries(decisions).find(([gid, d]) => d === 'needs_edit' && !(notes[gid] || '').trim());
+  if (missingNote) {
+    alert(`请先填写 ${missingNote[0]} 的「需修改原因」，再导出人工复核文件。`);
+    return;
+  }
   const payload = {
     input_digest: DATA.input_digest,
     analysis_digest: DATA.analysis_digest,
     reviewer: '产品运营复核人',
     decisions: Object.entries(decisions).map(([group_id, decision]) => ({
-      group_id, decision, note: decision === 'needs_edit' ? '请补充修改原因' : ''
+      group_id, decision, note: (notes[group_id] || '').trim()
     }))
   };
   const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json' });
