@@ -181,23 +181,22 @@
 <script>
 let DATA = /*__DATA_START__*/{
   "schema_version": 1,
-  "created_at": "2026-12-02T08:06:04+08:00",
-  "dataset_name": "Dify 公开 GitHub Issues 实测（30条）",
-  "input_digest": "9f88afcd9b91a9f49929bb8590130072d2773883422b20f3d3176d6271195c44",
-  "analysis_digest": "9c1039929a4f0301a3b460499e770fbd09ed931cc5fa7e105567e4106289672d",
+  "created_at": "2026-11-08T00:51:14+08:00",
+  "input_digest": "752082cc55c94a318edffc033e869513bcefb3853d5299c14107af6149be51a6",
+  "analysis_digest": "e782bf289a5c4af90b36a88bb03e38257858b93c339cdba50ae0b0fcba09d90b",
   "execution_mode": "agent_result",
-  "analyst": "Antigravity Agent (实时分析 Dify 30 条公开 Issue)",
+  "analyst": "本次会话AI助手，2026-11-08读取合成输入后形成",
   "analysis_method": "agent",
-  "data_kind": "user_provided",
+  "data_kind": "synthetic",
   "reviewer": "",
-  "record_count": 30,
+  "record_count": 20,
   "group_count": 11,
   "category_counts": {
-    "使用指引": 0,
-    "输入要求": 0,
-    "输出质量": 11,
-    "执行异常": 12,
-    "功能需求": 3,
+    "使用指引": 5,
+    "输入要求": 2,
+    "输出质量": 5,
+    "执行异常": 2,
+    "功能需求": 2,
     "信息不足": 4
   },
   "review_counts": {
@@ -205,552 +204,213 @@ let DATA = /*__DATA_START__*/{
   },
   "records": [
     {
-      "id": "DIFY-47564",
-      "scenario": "CSV数据导入",
-      "text": "Evaluation CSV import silently swallows rows after an unclosed quote",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the Contributing Guide and Language Policy. - [x] This is a bug report. - [x] I have searched existing issues, including closed ones. - [x] I am submitting this report in English. - [x]… | 原帖链接：https://github.com/langgenius/dify/issues/47564",
+      "id": "F001",
+      "scenario": "文档摘要",
+      "text": "我只想要三条要点，但不知道在哪里写这个要求，希望有一个输入示例。",
+      "context": "用户输入只写了“帮我总结”。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "F002",
+      "scenario": "文档摘要",
+      "text": "摘要太长了，我不知道怎么让它只写三条，能给一个示范吗？",
+      "context": "用户未指定输出长度或形式。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "F003",
+      "scenario": "文档摘要",
+      "text": "第一次使用时不清楚如何指定三条要点，建议输入框旁放一个例子。",
+      "context": "用户尚未明确输出要求。",
+      "facts": {
+        "output_constraints_missing": true
+      }
+    },
+    {
+      "id": "F004",
+      "scenario": "会议纪要",
+      "text": "原始记录没写谁负责，但我希望系统能直接补上负责人。",
+      "context": "原文确实没有负责人。",
+      "facts": {
+        "owner_in_source": false,
+        "assignment_missing": true
+      }
+    },
+    {
+      "id": "F005",
+      "scenario": "会议纪要",
+      "text": "会议里没有定负责人，生成结果写待确认，为什么不能自动分配一个人？",
+      "context": "原文未确定分工。",
+      "facts": {
+        "owner_in_source": false,
+        "assignment_missing": true
+      }
+    },
+    {
+      "id": "F006",
+      "scenario": "会议纪要",
+      "text": "原文明确写了小陈负责修改说明，纪要却没写负责人。",
+      "context": "原文有明确负责人，需进一步复测输出遗漏。",
+      "facts": {
+        "owner_in_source": true
+      }
+    },
+    {
+      "id": "F007",
+      "scenario": "会议纪要",
+      "text": "小林的任务负责人在原文里写得很清楚，生成后却漏掉了。",
+      "context": "原文有明确负责人，需进一步复测输出遗漏。",
+      "facts": {
+        "owner_in_source": true
+      }
+    },
+    {
+      "id": "F008",
+      "scenario": "文档摘要",
+      "text": "点击生成后一直显示处理中，没有拿到结果。",
+      "context": "未提供报错、等待时长和发生时间。",
+      "facts": {
+        "error_details_missing": true
+      }
+    },
+    {
+      "id": "F009",
+      "scenario": "文档摘要",
+      "text": "生成摘要一直转圈，结果没有出来。",
+      "context": "未提供报错、等待时长和发生时间。",
+      "facts": {
+        "error_details_missing": true
+      }
+    },
+    {
+      "id": "F010",
+      "scenario": "文件上传",
+      "text": "我的文件是12MB，上传失败了，是不是系统坏了？",
+      "context": "已确认文件为12MB。",
+      "facts": {
+        "file_over_limit": true,
+        "file_size_mb": 12
+      }
+    },
+    {
+      "id": "F011",
+      "scenario": "文件上传",
+      "text": "12MB的文件一直传不上去，希望有人告诉我是什么原因。",
+      "context": "已确认文件为12MB。",
+      "facts": {
+        "file_over_limit": true,
+        "file_size_mb": 12
+      }
+    },
+    {
+      "id": "F012",
+      "scenario": "会议纪要",
+      "text": "我已经明确要求输出表格，但结果还是一大段文字。",
+      "context": "输入中明确要求表格格式。",
+      "facts": {
+        "requested_format": "table"
+      }
+    },
+    {
+      "id": "F013",
+      "scenario": "会议纪要",
+      "text": "提示里写了按表格整理，生成的纪要却没有表格。",
+      "context": "输入中明确要求表格格式。",
+      "facts": {
+        "requested_format": "table"
+      }
+    },
+    {
+      "id": "F014",
+      "scenario": "多文件处理",
+      "text": "我希望一次处理多个文档，不用一个一个操作。",
+      "context": "新功能建议，现有能力未核实。",
       "facts": {}
     },
     {
-      "id": "DIFY-47562",
-      "scenario": "知识库管理",
-      "text": "Standalone Knowledge Retrieval tests ignore variables used in manual metadata filters",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47562",
+      "id": "F015",
+      "scenario": "多文件处理",
+      "text": "能不能增加批量处理材料的功能？逐份整理比较麻烦。",
+      "context": "新功能建议，现有能力未核实。",
       "facts": {}
     },
     {
-      "id": "DIFY-47560",
-      "scenario": "CSV数据导入",
-      "text": "CSV imports silently shift rows into the wrong columns when the first record is wider than the header",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47560",
+      "id": "F016",
+      "scenario": "结果导出",
+      "text": "我找不到把纪要导出成Word的入口，能给操作说明吗？",
+      "context": "当前是否支持该导出形式未核实。",
+      "facts": {
+        "export_support_known": false
+      }
+    },
+    {
+      "id": "F017",
+      "scenario": "结果导出",
+      "text": "生成后不知道在哪里下载Word版本，希望有指引。",
+      "context": "当前是否支持该导出形式未核实。",
+      "facts": {
+        "export_support_known": false
+      }
+    },
+    {
+      "id": "F018",
+      "scenario": "未提供",
+      "text": "不好用。",
+      "context": "没有具体任务、输入、输出或操作信息。",
       "facts": {}
     },
     {
-      "id": "DIFY-47553",
-      "scenario": "知识库管理",
-      "text": "KnowledgeFS upgrade cleanup removes uploads still referenced by chat attachments",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the contribution guidelines and language policy. - [x] This is a bug report. - [x] I searched existing issues, including closed reports. - [x] I am submitting this report in English. ###… | 原帖链接：https://github.com/langgenius/dify/issues/47553",
+      "id": "F019",
+      "scenario": "账号与额度",
+      "text": "页面提示额度不足，但我不知道额度怎么计算。",
+      "context": "该账号套餐、额度规则和已用量未提供。",
       "facts": {}
     },
     {
-      "id": "DIFY-47550",
-      "scenario": "工作流与变量",
-      "text": "Restored workflow runs lose offloaded node outputs after orphan cleanup",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the contributing guide and language policy. - [x] This is a bug report. - [x] I searched existing issues, including closed issues. - [x] This report is in English. - [x] I have filled in… | 原帖链接：https://github.com/langgenius/dify/issues/47550",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47543",
-      "scenario": "前端与控制台",
-      "text": "Console output after upgrading to 1.20.0 Unchecked runtime. lastError: Could not establish connection.Receiving end does not exist.",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47543",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47530",
-      "scenario": "工作流与变量",
-      "text": "The new Agent cannot pass variables in the chatflow",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47530",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47527",
-      "scenario": "工具与插件生态",
-      "text": "Custom tool import fails for valid Swagger 2.0 schemas with KeyError 'servers'",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47527",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47526",
-      "scenario": "工作流与变量",
-      "text": "Tool node run fails with \"value must be a list\" when an optional input is in variable mode with no variable selected",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47526",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47512",
-      "scenario": "工具与插件生态",
-      "text": "Plugin endpoint list only displays the first 100 entries with no pagination",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47512",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47507",
-      "scenario": "任务队列与稳定性",
-      "text": "Enqueuing a Celery task hangs for about 16 minutes after the Redis broker connection is dropped without being closed",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47507",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47499",
-      "scenario": "工作流与变量",
-      "text": "Python Code node fails to start a single thread with sandbox 0.2.15 and no custom syscall list",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47499",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47491",
-      "scenario": "知识库管理",
-      "text": "Knowledge base cleaner corrupts clickable images `[![alt](img)](link)` when \"Remove all URLs and email addresses\" is enabled",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47491",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47488",
-      "scenario": "CSV数据导入",
-      "text": "Annotation CSV import drops valid rows, or refuses a file within the limit, when some rows have an empty question or answer",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47488",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47485",
-      "scenario": "前端与控制台",
-      "text": "[bug] Pagination says there are 3 rows, but returns 5 rows",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47485",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47484",
-      "scenario": "工程与测试治理",
-      "text": "[Refactor/Chore] Align backend-code-review skill with api/AGENTS.md & code-review.instructions.md (missing API_SCHEMA_GUIDE, P3 policy drift, and stale icon path)",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for refac… | 原帖链接：https://github.com/langgenius/dify/issues/47484",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47479",
-      "scenario": "工程与测试治理",
-      "text": "remove usage of `__new__` in code",
-      "context": "Issue 正文摘录：this is quite annoying. @dosu what do you think… | 原帖链接：https://github.com/langgenius/dify/issues/47479",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47468",
-      "scenario": "产品功能需求",
-      "text": "Localize built-in emails across supported interface languages",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] I have searched for ex… | 原帖链接：https://github.com/langgenius/dify/issues/47468",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47454",
-      "scenario": "产品功能需求",
-      "text": "More conveniently replace the large language models used in each node of the work/chatflow.",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] I have searched for ex… | 原帖链接：https://github.com/langgenius/dify/issues/47454",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47434",
-      "scenario": "工程与测试治理",
-      "text": "Tracking issue: flaky tests that remove PRs from the merge queue",
-      "context": "Issue 正文摘录：## Scope Track CI failures that remove PRs from the `main` merge queue. Keep one entry per root cause with the current status, evidence, and linked fix. ## Open items - [ ] **Built-in Tools Marketplace native scroll.** `… | 原帖链接：https://github.com/langgenius/dify/issues/47434",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47427",
-      "scenario": "向量库检索与删除",
-      "text": "Qdrant: delete_by_metadata_field ignores group_id and can delete points from other datasets sharing the collection",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47427",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47425",
-      "scenario": "向量库检索与删除",
-      "text": "Huawei Cloud: delete_by_metadata_field deletes other annotations whose id shares a token, and at most 10 documents",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47425",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47423",
-      "scenario": "前端与控制台",
-      "text": "App metadata remains stale in Home recent apps after editing in Studio",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47423",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47417",
-      "scenario": "工程与测试治理",
-      "text": "[Refactor/Chore] Align api/AGENTS.md and Makefile make test with root AGENTS.md resource guardrail",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for refac… | 原帖链接：https://github.com/langgenius/dify/issues/47417",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47410",
-      "scenario": "工作流与变量",
-      "text": "Renaming a chatflow conversation variable breaks every existing conversation",
-      "context": "Issue 正文摘录：### Self Checks - [X] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [X] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47410",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47409",
-      "scenario": "Agent安全审核",
-      "text": "Agent apps with output moderation show the answer twice and never replace a flagged answer",
-      "context": "Issue 正文摘录：### Self Checks - [X] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [X] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47409",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47403",
-      "scenario": "CLI工具",
-      "text": "difyctl emits buffered SSE events after Ctrl+C",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is a bug report.… | 原帖链接：https://github.com/langgenius/dify/issues/47403",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47400",
-      "scenario": "向量库检索与删除",
-      "text": "vdb-couchbase: document_ids_filter is ignored, so a restricted search still returns other documents",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47400",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47398",
-      "scenario": "向量库检索与删除",
-      "text": "vdb-lindorm: delete_by_metadata_field deletes only the first 10 documents of a matching set",
-      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47398",
-      "facts": {}
-    },
-    {
-      "id": "DIFY-47395",
-      "scenario": "产品功能需求",
-      "text": "Feature: browser layer for agent apps (browser-use based)",
-      "context": "Issue 正文摘录：## Problem Agent apps (and agent v2 workflow nodes) can already run shell commands in a sandbox, but many real tasks need a browser: filling forms, clicking through multi-step flows, reading rendered pages, scraping dyn… | 原帖链接：https://github.com/langgenius/dify/issues/47395",
-      "facts": {}
+      "id": "F020",
+      "scenario": "文档摘要",
+      "text": "原文没有写发布日期，摘要却写了10月29日。",
+      "context": "原文未给发布日期，需保存输出并核查无依据补全。",
+      "facts": {
+        "source_has_date": false
+      }
     }
   ],
   "groups": [
     {
-      "id": "G005",
-      "title": "工作流/Chatflow 变量传递、重命名及节点执行异常",
-      "category": "执行异常",
-      "severity": "高",
-      "source_ids": [
-        "DIFY-47550",
-        "DIFY-47530",
-        "DIFY-47526",
-        "DIFY-47499",
-        "DIFY-47410"
-      ],
-      "reason": "涉及新 Agent 无法传参、重命名会话变量导致历史会话全部崩溃、孤儿清理丢失节点输出、Tool 节点可选变量报错及 Sandbox 线程启动失败，直接阻断核心编排链路。",
-      "evidence": [
-        {
-          "record_id": "DIFY-47550",
-          "quote": "Restored workflow runs lose offloaded node outputs after orphan cleanup"
-        },
-        {
-          "record_id": "DIFY-47530",
-          "quote": "The new Agent cannot pass variables in the chatflow"
-        },
-        {
-          "record_id": "DIFY-47526",
-          "quote": "Tool node run fails with \"value must be a list\" when an optional input is in variable mode with no variable selected"
-        },
-        {
-          "record_id": "DIFY-47499",
-          "quote": "Python Code node fails to start a single thread with sandbox 0.2.15 and no custom syscall list"
-        },
-        {
-          "record_id": "DIFY-47410",
-          "quote": "Renaming a chatflow conversation variable breaks every existing conversation"
-        }
-      ],
-      "faq_id": null,
-      "suggestion": "按核心编排链路归口给工作流产品与研发团队，优先修复变量重命名破坏历史会话与 Agent 传参阻断问题。",
-      "missing_information": [
-        "工作流 DSL 导出文件与沙箱/运行日志"
-      ],
-      "needs_product_review": true,
-      "count": 5,
-      "suggested_owner": "产品部员工1（协调技术部员工1）",
-      "faq_answer": null,
-      "review": {
-        "decision": "pending",
-        "note": ""
-      }
-    },
-    {
-      "id": "G001",
-      "title": "向量库元数据删除/过滤失效，存在跨知识库误删或越权检索风险",
-      "category": "输出质量",
-      "severity": "高",
-      "source_ids": [
-        "DIFY-47427",
-        "DIFY-47425",
-        "DIFY-47400",
-        "DIFY-47398"
-      ],
-      "reason": "Qdrant、Huawei Cloud、Couchbase、Lindorm 四个向量库适配器均出现元数据过滤或批量删除缺陷，部分情况会导致跨数据集误删或绕过限制返回其他文档。",
-      "evidence": [
-        {
-          "record_id": "DIFY-47427",
-          "quote": "Qdrant: delete_by_metadata_field ignores group_id and can delete points from other datasets sharing the collection"
-        },
-        {
-          "record_id": "DIFY-47425",
-          "quote": "Huawei Cloud: delete_by_metadata_field deletes other annotations whose id shares a token, and at most 10 documents"
-        },
-        {
-          "record_id": "DIFY-47400",
-          "quote": "vdb-couchbase: document_ids_filter is ignored, so a restricted search still returns other documents"
-        },
-        {
-          "record_id": "DIFY-47398",
-          "quote": "vdb-lindorm: delete_by_metadata_field deletes only the first 10 documents of a matching set"
-        }
-      ],
-      "faq_id": null,
-      "suggestion": "立即升级为 P0/P1 安全与数据完整性缺陷，由产品与存储研发统一审计全部向量库适配器的 delete_by_metadata_field 与 filter 逻辑。",
-      "missing_information": [
-        "各向量库受影响的线上版本范围与最小复现步骤"
-      ],
-      "needs_product_review": true,
-      "count": 4,
-      "suggested_owner": "产品部员工1（产品接口）",
-      "faq_answer": null,
-      "review": {
-        "decision": "pending",
-        "note": ""
-      }
-    },
-    {
-      "id": "G002",
-      "title": "CSV 导入静默丢行、错列或误拒合规文件",
-      "category": "输出质量",
-      "severity": "高",
-      "source_ids": [
-        "DIFY-47564",
-        "DIFY-47560",
-        "DIFY-47488"
-      ],
-      "reason": "评测与标注 CSV 导入在遇到未闭合引号、超宽首行或空问答行时静默吞行、错列或错误拒绝文件，直接破坏评测与标注数据准确性。",
-      "evidence": [
-        {
-          "record_id": "DIFY-47564",
-          "quote": "Evaluation CSV import silently swallows rows after an unclosed quote"
-        },
-        {
-          "record_id": "DIFY-47560",
-          "quote": "CSV imports silently shift rows into the wrong columns when the first record is wider than the header"
-        },
-        {
-          "record_id": "DIFY-47488",
-          "quote": "Annotation CSV import drops valid rows, or refuses a file within the limit, when some rows have an empty question or answer"
-        }
-      ],
-      "faq_id": null,
-      "suggestion": "推动产品与研发统一 CSV 解析校验规范，对异常行给出显式报错与行号提示，禁止静默丢弃数据。",
-      "missing_information": [
-        "触发问题的示例 CSV 文件与导入接口日志"
-      ],
-      "needs_product_review": true,
-      "count": 3,
-      "suggested_owner": "产品部员工1（产品接口）",
-      "faq_answer": null,
-      "review": {
-        "decision": "pending",
-        "note": ""
-      }
-    },
-    {
       "id": "G003",
-      "title": "知识库清理/清洗误删附件或破坏图片链接，独立检索测试忽略变量",
+      "title": "原文明确负责人但输出遗漏",
       "category": "输出质量",
       "severity": "高",
       "source_ids": [
-        "DIFY-47553",
-        "DIFY-47491",
-        "DIFY-47562"
+        "F006",
+        "F007"
       ],
-      "reason": "KnowledgeFS 升级清理误删仍在对话中引用的附件、清洗规则破坏 Markdown 可点击图片，且独立检索测试忽略手动元数据过滤中的变量。",
+      "reason": "原文已有分工，生成结果遗漏，需要与缺失输入的情况分开检查。",
       "evidence": [
         {
-          "record_id": "DIFY-47553",
-          "quote": "KnowledgeFS upgrade cleanup removes uploads still referenced by chat attachments"
+          "record_id": "F006",
+          "quote": "原文明确写了小陈负责修改说明，纪要却没写负责人。"
         },
         {
-          "record_id": "DIFY-47491",
-          "quote": "Knowledge base cleaner corrupts clickable images `[![alt](img)](link)` when \"Remove all URLs and email addresses\" is enabled"
-        },
-        {
-          "record_id": "DIFY-47562",
-          "quote": "Standalone Knowledge Retrieval tests ignore variables used in manual metadata filters"
+          "record_id": "F007",
+          "quote": "小林的任务负责人在原文里写得很清楚，生成后却漏掉了。"
         }
       ],
       "faq_id": null,
-      "suggestion": "拆分跟进：附件误删需立即阻断升级清理风险；Markdown 图片清洗与检索测试变量问题纳入近期迭代修复。",
+      "suggestion": "保存原始记录与输出对照，检查输入范围，并请产品复测负责人遗漏。",
       "missing_information": [
-        "KnowledgeFS 升级脚本环境信息与受影响附件规模"
-      ],
-      "needs_product_review": true,
-      "count": 3,
-      "suggested_owner": "产品部员工1（产品接口）",
-      "faq_answer": null,
-      "review": {
-        "decision": "pending",
-        "note": ""
-      }
-    },
-    {
-      "id": "G004",
-      "title": "Agent 输出审核失效且重复展示回答，存在合规风险",
-      "category": "输出质量",
-      "severity": "高",
-      "source_ids": [
-        "DIFY-47409"
-      ],
-      "reason": "开启输出审核的 Agent 应用既重复输出回答，又未能替换被标记的违规内容，直接影响内容安全防线。",
-      "evidence": [
-        {
-          "record_id": "DIFY-47409",
-          "quote": "Agent apps with output moderation show the answer twice and never replace a flagged answer"
-        }
-      ],
-      "faq_id": null,
-      "suggestion": "作为高优先级内容安全缺陷交产品与后端排查流式输出与审核拦截的衔接逻辑。",
-      "missing_information": [
-        "使用的审核插件类型与模型流式响应抓包"
-      ],
-      "needs_product_review": true,
-      "count": 1,
-      "suggested_owner": "产品部员工1（产品接口）",
-      "faq_answer": null,
-      "review": {
-        "decision": "pending",
-        "note": ""
-      }
-    },
-    {
-      "id": "G006",
-      "title": "Redis 断连后 Celery 入队阻塞约 16 分钟",
-      "category": "执行异常",
-      "severity": "高",
-      "source_ids": [
-        "DIFY-47507"
-      ],
-      "reason": "Redis 连接异常断开未关闭时任务入队长时间挂起，严重影响高并发或不稳定网络下的线上可用性。",
-      "evidence": [
-        {
-          "record_id": "DIFY-47507",
-          "quote": "Enqueuing a Celery task hangs for about 16 minutes after the Redis broker connection is dropped without being closed"
-        }
-      ],
-      "faq_id": null,
-      "suggestion": "转交后端基础架构排查 Celery/Redis 超时与心跳重连参数配置。",
-      "missing_information": [
-        "Redis 部署模式与当前超时配置"
-      ],
-      "needs_product_review": true,
-      "count": 1,
-      "suggested_owner": "产品部员工1（协调技术部员工1）",
-      "faq_answer": null,
-      "review": {
-        "decision": "pending",
-        "note": ""
-      }
-    },
-    {
-      "id": "G008",
-      "title": "前端升级报错、分页计数不准及首页元数据缓存陈旧",
-      "category": "执行异常",
-      "severity": "中",
-      "source_ids": [
-        "DIFY-47543",
-        "DIFY-47485",
-        "DIFY-47423"
-      ],
-      "reason": "升级 1.20.0 后控制台报错、分页显示 3 条却返回 5 条、Studio 修改应用后首页最近列表信息未刷新，影响日常操作体验。",
-      "evidence": [
-        {
-          "record_id": "DIFY-47543",
-          "quote": "Console output after upgrading to 1.20.0 Unchecked runtime. lastError: Could not establish connection.Receiving end does not exist."
-        },
-        {
-          "record_id": "DIFY-47485",
-          "quote": "[bug] Pagination says there are 3 rows, but returns 5 rows"
-        },
-        {
-          "record_id": "DIFY-47423",
-          "quote": "App metadata remains stale in Home recent apps after editing in Studio"
-        }
-      ],
-      "faq_id": null,
-      "suggestion": "汇总给前端与接口团队排查缓存失效与分页统计口径，并确认控制台报错是否受浏览器扩展影响。",
-      "missing_information": [
-        "浏览器版本、已装扩展及对应接口响应体"
-      ],
-      "needs_product_review": true,
-      "count": 3,
-      "suggested_owner": "产品部员工1（协调技术部员工1）",
-      "faq_answer": null,
-      "review": {
-        "decision": "pending",
-        "note": ""
-      }
-    },
-    {
-      "id": "G010",
-      "title": "高频产品增强需求：工作流批量换模型、邮件多语言与 Agent 浏览器层",
-      "category": "功能需求",
-      "severity": "中",
-      "source_ids": [
-        "DIFY-47468",
-        "DIFY-47454",
-        "DIFY-47395"
-      ],
-      "reason": "用户明确提出三项产品演进需求：更方便地批量替换工作流节点模型、内置邮件多语言本地化、为 Agent 增加基于 browser-use 的浏览器层。",
-      "evidence": [
-        {
-          "record_id": "DIFY-47468",
-          "quote": "Localize built-in emails across supported interface languages"
-        },
-        {
-          "record_id": "DIFY-47454",
-          "quote": "More conveniently replace the large language models used in each node of the work/chatflow."
-        },
-        {
-          "record_id": "DIFY-47395",
-          "quote": "Feature: browser layer for agent apps (browser-use based)"
-        }
-      ],
-      "faq_id": null,
-      "suggestion": "纳入产品需求池评估优先级，其中“工作流节点批量替换模型”对运营与开发者日常提效价值最高，建议优先调研。",
-      "missing_information": [
-        "社区点赞数与企业客户需求频次统计"
-      ],
-      "needs_product_review": true,
-      "count": 3,
-      "suggested_owner": "产品部员工1（需求评估）",
-      "faq_answer": null,
-      "review": {
-        "decision": "pending",
-        "note": ""
-      }
-    },
-    {
-      "id": "G007",
-      "title": "自定义工具 Swagger 2.0 导入报错与插件端点列表缺少分页",
-      "category": "执行异常",
-      "severity": "中",
-      "source_ids": [
-        "DIFY-47527",
-        "DIFY-47512"
-      ],
-      "reason": "合法 Swagger 2.0 Schema 导入报 KeyError，且插件端点列表仅展示前 100 条无分页，影响插件与工具生态接入。",
-      "evidence": [
-        {
-          "record_id": "DIFY-47527",
-          "quote": "Custom tool import fails for valid Swagger 2.0 schemas with KeyError 'servers'"
-        },
-        {
-          "record_id": "DIFY-47512",
-          "quote": "Plugin endpoint list only displays the first 100 entries with no pagination"
-        }
-      ],
-      "faq_id": null,
-      "suggestion": "补齐 Swagger 2.0 兼容转换逻辑，并为插件端点列表增加分页与检索能力。",
-      "missing_information": [
-        "触发报错的 Swagger 2.0 脱敏样例"
+        "原始输入片段",
+        "生成结果",
+        "使用端与版本"
       ],
       "needs_product_review": true,
       "count": 2,
-      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "suggested_owner": "产品部员工1（产品接口）",
       "faq_answer": null,
       "review": {
         "decision": "pending",
@@ -759,41 +419,237 @@ let DATA = /*__DATA_START__*/{
     },
     {
       "id": "G011",
-      "title": "内部工程规范、测试稳定性与代码重构任务（非终端用户反馈）",
-      "category": "信息不足",
-      "severity": "低",
+      "title": "摘要无依据增加发布日期",
+      "category": "输出质量",
+      "severity": "高",
       "source_ids": [
-        "DIFY-47484",
-        "DIFY-47479",
-        "DIFY-47434",
-        "DIFY-47417"
+        "F020"
       ],
-      "reason": "四条 Issue 均属于仓库内部 AGENTS.md 对齐、CI 脆弱测试跟踪及 __new__ 重构，不属于终端用户产品反馈，需在运营汇总中过滤分流。",
+      "reason": "原文未给日期，输出增加10月29日，可能影响用户判断，应优先核对。",
       "evidence": [
         {
-          "record_id": "DIFY-47484",
-          "quote": "[Refactor/Chore] Align backend-code-review skill with api/AGENTS.md & code-review.instructions.md (missing API_SCHEMA_GUIDE, P3 policy drift, and stale icon path)"
-        },
-        {
-          "record_id": "DIFY-47479",
-          "quote": "remove usage of `__new__` in code"
-        },
-        {
-          "record_id": "DIFY-47434",
-          "quote": "Tracking issue: flaky tests that remove PRs from the merge queue"
-        },
-        {
-          "record_id": "DIFY-47417",
-          "quote": "[Refactor/Chore] Align api/AGENTS.md and Makefile make test with root AGENTS.md resource guardrail"
+          "record_id": "F020",
+          "quote": "原文没有写发布日期，摘要却写了10月29日。"
         }
       ],
       "faq_id": null,
-      "suggestion": "在运营周报中与终端用户反馈隔离，直接留给研发工程团队内部看板跟踪。",
+      "suggestion": "保存原文与结果，删除无依据日期，加入缺失日期测试样例并复测。",
       "missing_information": [
-        "无需向用户补问，建议后续在数据接入层按标签自动过滤 Chore/Tracking 类 Issue"
+        "原始材料",
+        "生成结果",
+        "使用版本"
       ],
+      "needs_product_review": true,
+      "count": 1,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G001",
+      "title": "需要三条摘要的输入示例",
+      "category": "使用指引",
+      "severity": "中",
+      "source_ids": [
+        "F001",
+        "F002",
+        "F003"
+      ],
+      "reason": "三条记录的输入均没有明确输出约束，用户需要可复制示例。",
+      "evidence": [
+        {
+          "record_id": "F001",
+          "quote": "我只想要三条要点，但不知道在哪里写这个要求，希望有一个输入示例。"
+        },
+        {
+          "record_id": "F002",
+          "quote": "摘要太长了，我不知道怎么让它只写三条，能给一个示范吗？"
+        },
+        {
+          "record_id": "F003",
+          "quote": "第一次使用时不清楚如何指定三条要点，建议输入框旁放一个例子。"
+        }
+      ],
+      "faq_id": "FAQ001",
+      "suggestion": "由运营提供完整输入示例，说明用途、条数和检查要求，再收集试做反馈。",
+      "missing_information": [],
       "needs_product_review": false,
-      "count": 4,
+      "count": 3,
+      "suggested_owner": "运营部员工2（用户运营）",
+      "faq_answer": "提供原始材料，并说明用途、三条要点和需要保留的信息。生成后对照原文检查关键数字。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G002",
+      "title": "希望为缺失分工自动补负责人",
+      "category": "使用指引",
+      "severity": "中",
+      "source_ids": [
+        "F004",
+        "F005"
+      ],
+      "reason": "原文未确定负责人，现有业务规则要求缺失项待确认，优先解释该规则。",
+      "evidence": [
+        {
+          "record_id": "F004",
+          "quote": "原始记录没写谁负责，但我希望系统能直接补上负责人。"
+        },
+        {
+          "record_id": "F005",
+          "quote": "会议里没有定负责人，生成结果写待确认，为什么不能自动分配一个人？"
+        }
+      ],
+      "faq_id": "FAQ002",
+      "suggestion": "说明缺失分工处理方法，邀请用户补充已确定信息，再评估其他需求。",
+      "missing_information": [],
+      "needs_product_review": false,
+      "count": 2,
+      "suggested_owner": "运营部员工2（用户运营）",
+      "faq_answer": "提取原文明示的分工和时间，缺失字段标待确认，补充已确定的信息后再整理。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G004",
+      "title": "生成持续处理中未得到结果",
+      "category": "执行异常",
+      "severity": "中",
+      "source_ids": [
+        "F008",
+        "F009"
+      ],
+      "reason": "已有执行等待现象，报错、时间及等待时长缺失，根因待查。",
+      "evidence": [
+        {
+          "record_id": "F008",
+          "quote": "点击生成后一直显示处理中，没有拿到结果。"
+        },
+        {
+          "record_id": "F009",
+          "quote": "生成摘要一直转圈，结果没有出来。"
+        }
+      ],
+      "faq_id": "FAQ004",
+      "suggestion": "按异常信息清单收集记录，再交产品侧协调排查。",
+      "missing_information": [
+        "发生时间",
+        "等待时长",
+        "错误提示或任务状态",
+        "复现步骤"
+      ],
+      "needs_product_review": true,
+      "count": 2,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": "记录任务、使用环境、发生时间、等待时长、错误提示和复现步骤，保留输入及实际现象以便进一步核查。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G005",
+      "title": "12MB文件超过已知上传上限",
+      "category": "输入要求",
+      "severity": "中",
+      "source_ids": [
+        "F010",
+        "F011"
+      ],
+      "reason": "文件确认为12MB，知识材料明确单文件上限10MB，输入超出限制。",
+      "evidence": [
+        {
+          "record_id": "F010",
+          "quote": "我的文件是12MB，上传失败了，是不是系统坏了？"
+        },
+        {
+          "record_id": "F011",
+          "quote": "12MB的文件一直传不上去，希望有人告诉我是什么原因。"
+        }
+      ],
+      "faq_id": "FAQ003",
+      "suggestion": "解释当前文件大小限制，调整到符合要求后重试，并记录重试结果。",
+      "missing_information": [],
+      "needs_product_review": false,
+      "count": 2,
+      "suggested_owner": "运营实习生（先补输入说明）",
+      "faq_answer": "当前材料规定单文件上限10MB。先核对并调整文件到符合条件的范围，再重试；仍失败时补充异常信息。",
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G006",
+      "title": "明确要求表格但输出为段落",
+      "category": "输出质量",
+      "severity": "中",
+      "source_ids": [
+        "F012",
+        "F013"
+      ],
+      "reason": "输入已明确要求表格，输出格式偏离任务要求。",
+      "evidence": [
+        {
+          "record_id": "F012",
+          "quote": "我已经明确要求输出表格，但结果还是一大段文字。"
+        },
+        {
+          "record_id": "F013",
+          "quote": "提示里写了按表格整理，生成的纪要却没有表格。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "保留提示词和输出，补充字段示例，并复测是否稳定遵循格式。",
+      "missing_information": [
+        "原始提示词",
+        "输出样例",
+        "使用版本"
+      ],
+      "needs_product_review": true,
+      "count": 2,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G008",
+      "title": "Word导出入口与支持情况待确认",
+      "category": "信息不足",
+      "severity": "中",
+      "source_ids": [
+        "F016",
+        "F017"
+      ],
+      "reason": "两条反馈均寻找Word导出，现有材料没有确认该功能，需先核实支持范围。",
+      "evidence": [
+        {
+          "record_id": "F016",
+          "quote": "我找不到把纪要导出成Word的入口，能给操作说明吗？"
+        },
+        {
+          "record_id": "F017",
+          "quote": "生成后不知道在哪里下载Word版本，希望有指引。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "先核实当前端是否支持Word导出，再给对应路径或登记需求。",
+      "missing_information": [
+        "当前使用端与版本",
+        "Word导出支持范围"
+      ],
+      "needs_product_review": true,
+      "count": 2,
       "suggested_owner": "运营实习生（补问后再分派）",
       "faq_answer": null,
       "review": {
@@ -802,35 +658,107 @@ let DATA = /*__DATA_START__*/{
       }
     },
     {
-      "id": "G009",
-      "title": "difyctl 在 Ctrl+C 中断后仍输出缓冲 SSE 事件",
-      "category": "执行异常",
-      "severity": "低",
+      "id": "G010",
+      "title": "额度不足但计费规则与用量未知",
+      "category": "信息不足",
+      "severity": "中",
       "source_ids": [
-        "DIFY-47403"
+        "F019"
       ],
-      "reason": "命令行工具中断信号处理不够干净，影响 CLI 开发者使用体验，但不影响核心业务数据。",
+      "reason": "额度提示存在，账号套餐、规则和用量未提供，无法解释具体原因。",
       "evidence": [
         {
-          "record_id": "DIFY-47403",
-          "quote": "difyctl emits buffered SSE events after Ctrl+C"
+          "record_id": "F019",
+          "quote": "页面提示额度不足，但我不知道额度怎么计算。"
         }
       ],
       "faq_id": null,
-      "suggestion": "转交 CLI 维护者优化中断信号与输出缓冲清理逻辑。",
+      "suggestion": "收集必要账号状态和提示，核实规则后再说明额度计算及后续操作。",
       "missing_information": [
-        "操作系统与终端环境信息"
+        "套餐",
+        "额度规则",
+        "已用量",
+        "提示信息"
+      ],
+      "needs_product_review": true,
+      "count": 1,
+      "suggested_owner": "运营实习生（补问后再分派）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G007",
+      "title": "希望增加批量处理文档能力",
+      "category": "功能需求",
+      "severity": "低",
+      "source_ids": [
+        "F014",
+        "F015"
+      ],
+      "reason": "用户明确提出批量处理需求，现有支持情况尚未确认。",
+      "evidence": [
+        {
+          "record_id": "F014",
+          "quote": "我希望一次处理多个文档，不用一个一个操作。"
+        },
+        {
+          "record_id": "F015",
+          "quote": "能不能增加批量处理材料的功能？逐份整理比较麻烦。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "了解文档数量、频率和当前操作成本，先确认能力，再交产品评估需求。",
+      "missing_information": [
+        "现有能力",
+        "典型文档数量",
+        "任务频率"
+      ],
+      "needs_product_review": true,
+      "count": 2,
+      "suggested_owner": "产品部员工1（需求评估）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G009",
+      "title": "反馈缺少具体任务与现象",
+      "category": "信息不足",
+      "severity": "低",
+      "source_ids": [
+        "F018"
+      ],
+      "reason": "只有笼统评价，无法判断任务或问题类型。",
+      "evidence": [
+        {
+          "record_id": "F018",
+          "quote": "不好用。"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "询问想完成的任务、操作步骤和实际结果，取得信息后重新分类。",
+      "missing_information": [
+        "任务",
+        "输入",
+        "操作",
+        "实际结果"
       ],
       "needs_product_review": false,
       "count": 1,
-      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "suggested_owner": "运营实习生（补问后再分派）",
       "faq_answer": null,
       "review": {
         "decision": "pending",
         "note": ""
       }
     }
-  ]
+  ],
+  "dataset_name": "中文办公助手用户反馈分诊示例（20条 · 含FAQ匹配与前提拦截）"
 }/*__DATA_END__*/;
 const AUDIT = /*__AUDIT_START__*/{
   "machine_checks": "passed",
@@ -843,13 +771,13 @@ const AUDIT = /*__AUDIT_START__*/{
     "FAQ编号、依据和适用条件匹配",
     "频次由来源编号自动计算"
   ],
-  "input_digest": "9f88afcd9b91a9f49929bb8590130072d2773883422b20f3d3176d6271195c44",
-  "analysis_digest": "9c1039929a4f0301a3b460499e770fbd09ed931cc5fa7e105567e4106289672d",
+  "input_digest": "752082cc55c94a318edffc033e869513bcefb3853d5299c14107af6149be51a6",
+  "analysis_digest": "e782bf289a5c4af90b36a88bb03e38257858b93c339cdba50ae0b0fcba09d90b",
   "review_status": {
     "pending": 11
   },
   "automatic_checks_scope": "结构、来源、已声明事实前提和FAQ条件，语义仍需人工判断",
-  "script_seconds": 0.001507,
+  "script_seconds": 0.002158,
   "timing_scope": "结构核验与报告文本生成，未包含AI分析、人工复核和文件写入"
 }/*__AUDIT_END__*/;
 let currentSev = 'ALL';
