@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Feedback Review — AI 反馈分诊与原文核验看板</title>
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --border: #e2e8f0;
+    --text: #0f172a; --muted: #64748b;
+    --primary: #2563eb; --primary-soft: #eff6ff;
+    --danger: #dc2626; --danger-soft: #fef2f2;
+    --warn: #d97706; --warn-soft: #fffbeb;
+    --ok: #16a34a; --ok-soft: #f0fdf4;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; padding: 24px 32px 48px;
+  }
+  .container { max-width: 1320px; margin: 0 auto; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff; padding: 20px 26px; border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14); margin-bottom: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    display: grid; place-items: center; font-weight: 800; font-size: 18px;
+  }
+  .brand h1 { font-size: 20px; font-weight: 700; }
+  .brand p { font-size: 13px; color: #94a3b8; margin-top: 2px; }
+  .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill-ok { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+  .pill-mono { background: rgba(148,163,184,0.15); color: #cbd5e1; font-family: ui-monospace, Consolas, monospace; }
+  .btn { border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn-light { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+  .btn-light:hover { background: rgba(255,255,255,0.2); }
+  .btn-primary { background: #2563eb; color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .kpi-val.danger { color: var(--danger); }
+  .kpi-val.ok { color: var(--ok); }
+  .kpi-val.primary { color: var(--primary); }
+
+  .main-grid { display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .panel h2 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+  .bar-row { margin-bottom: 12px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .bar-track { height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3b82f6, #6366f1); }
+
+  .check-list { list-style: none; margin-top: 8px; }
+  .check-list li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #334155; padding: 6px 0; border-bottom: 1px dashed #f1f5f9; }
+  .check-list li:last-child { border-bottom: none; }
+  .dot-ok { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+  .tabs { display: flex; gap: 8px; }
+  .tab { padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: #fff; border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+  .tab.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .card-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .gid { font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 2px 8px; border-radius: 6px; }
+  .sev { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+  .sev-高 { background: var(--danger-soft); color: var(--danger); }
+  .sev-中 { background: var(--warn-soft); color: var(--warn); }
+  .sev-低 { background: #f1f5f9; color: #475569; }
+  .cat { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: #f8fafc; border: 1px solid var(--border); color: #334155; }
+  .count-badge { font-size: 12px; font-weight: 700; color: #0f172a; background: #e2e8f0; padding: 2px 8px; border-radius: 999px; }
+  .card h3 { font-size: 15.5px; font-weight: 700; margin-top: 8px; }
+
+  .triage-box {
+    margin-top: 10px; padding: 10px 14px; border-radius: 10px;
+    background: #f8fafc; border-left: 3px solid var(--primary); font-size: 13px; color: #1e293b;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .faq-box {
+    margin-top: 8px; padding: 9px 13px; border-radius: 10px;
+    background: #f0fdf4; border: 1px solid #bbf7d0; font-size: 12.5px; color: #166534;
+  }
+  .quotes { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .ev-item { border: 1px solid #e2e8f0; border-radius: 9px; overflow: hidden; background: #fff; }
+  .ev-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 7px 12px; background: #f8fafc; cursor: pointer; font-size: 12.5px;
+  }
+  .ev-head:hover { background: #f1f5f9; }
+  .ev-quote { color: #334155; font-family: ui-monospace, Consolas, "Microsoft YaHei", monospace; flex: 1; }
+  .ev-quote .rid { color: var(--primary); font-weight: 700; margin-right: 6px; }
+  .ev-toggle { font-size: 12px; font-weight: 600; color: var(--primary); white-space: nowrap; }
+  .ev-full {
+    display: none; padding: 10px 14px; border-top: 1px dashed #e2e8f0;
+    background: #fff; font-size: 13px; color: #1e293b;
+  }
+  .ev-item.open .ev-full { display: block; }
+  .ev-full-row { margin-bottom: 6px; }
+  .ev-full-row:last-child { margin-bottom: 0; }
+  .ev-lbl { display: inline-block; font-size: 11.5px; font-weight: 700; color: #64748b; margin-right: 6px; }
+  mark.hl { background: #fef08a; color: #0f172a; padding: 0 3px; border-radius: 3px; }
+  .fact-tag {
+    display: inline-block; font-size: 11px; font-family: ui-monospace, Consolas, monospace;
+    background: #f1f5f9; color: #334155; padding: 2px 7px; border-radius: 5px; margin-right: 6px;
+  }
+
+  .review-bar { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .review-select { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: #334155; cursor: pointer; }
+  .review-select.confirmed { background: var(--ok-soft); color: var(--ok); border-color: #bbf7d0; }
+  .review-select.needs_edit { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+  .note-input {
+    margin-top: 10px; width: 100%; padding: 8px 12px; border-radius: 8px;
+    border: 1.5px solid #fca5a5; background: #fff; font-size: 13px; color: #0f172a;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">FR</div>
+      <div>
+        <h1 id="dataset-title">反馈分诊与原文核验看板</h1>
+        <p id="dataset-sub">对照完整原文验证 AI 分诊结论，防止误判与错派</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill pill-ok">● 自动核验 PASSED</span>
+      <span class="pill pill-mono" id="digest-badge">SHA-256: ...</span>
+      <label class="btn btn-light">导入 结果数据.json<input id="file-input" type="file" accept=".json" hidden /></label>
+      <button class="btn btn-primary" id="export-btn">导出 人工复核.json</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">原始反馈覆盖</div><div class="kpi-val primary" id="kpi-total">-</div><div class="kpi-sub">100% 原始编号覆盖 · 零遗漏</div></div>
+    <div class="kpi"><div class="kpi-label">归并问题组</div><div class="kpi-val" id="kpi-groups">-</div><div class="kpi-sub">跨场景/前提冲突已自动拦截</div></div>
+    <div class="kpi"><div class="kpi-label">高严重度问题</div><div class="kpi-val danger" id="kpi-high">-</div><div class="kpi-sub">优先分派产品与研发跟进</div></div>
+    <div class="kpi"><div class="kpi-label">确定性核验</div><div class="kpi-val ok" id="kpi-checks">7 / 7 通过</div><div class="kpi-sub" id="kpi-time">点击任意编号可核对完整原文</div></div>
+  </div>
+
+  <div class="main-grid">
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div class="panel">
+        <h2>主分类分布</h2>
+        <div id="cat-bars"></div>
+      </div>
+      <div class="panel">
+        <h2>确定性核验清单</h2>
+        <ul class="check-list" id="check-list"></ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="toolbar">
+        <div class="tabs" id="sev-tabs">
+          <button class="tab active" data-sev="ALL">全部问题组</button>
+          <button class="tab" data-sev="高">高严重度</button>
+          <button class="tab" data-sev="中">中严重度</button>
+          <button class="tab" data-sev="低">低严重度</button>
+        </div>
+        <span style="font-size:12.5px; color:#64748b;" id="review-summary">人工复核：待复核</span>
+      </div>
+      <div id="cards"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let DATA = /*__DATA_START__*/{
+  "schema_version": 1,
+  "created_at": "2026-12-02T08:06:04+08:00",
+  "dataset_name": "Dify 公开 GitHub Issues 实测（30条）",
+  "input_digest": "9f88afcd9b91a9f49929bb8590130072d2773883422b20f3d3176d6271195c44",
+  "analysis_digest": "9c1039929a4f0301a3b460499e770fbd09ed931cc5fa7e105567e4106289672d",
+  "execution_mode": "agent_result",
+  "analyst": "Antigravity Agent (实时分析 Dify 30 条公开 Issue)",
+  "analysis_method": "agent",
+  "data_kind": "user_provided",
+  "reviewer": "",
+  "record_count": 30,
+  "group_count": 11,
+  "category_counts": {
+    "使用指引": 0,
+    "输入要求": 0,
+    "输出质量": 11,
+    "执行异常": 12,
+    "功能需求": 3,
+    "信息不足": 4
+  },
+  "review_counts": {
+    "pending": 11
+  },
+  "records": [
+    {
+      "id": "DIFY-47564",
+      "scenario": "CSV数据导入",
+      "text": "Evaluation CSV import silently swallows rows after an unclosed quote",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the Contributing Guide and Language Policy. - [x] This is a bug report. - [x] I have searched existing issues, including closed ones. - [x] I am submitting this report in English. - [x]… | 原帖链接：https://github.com/langgenius/dify/issues/47564",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47562",
+      "scenario": "知识库管理",
+      "text": "Standalone Knowledge Retrieval tests ignore variables used in manual metadata filters",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47562",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47560",
+      "scenario": "CSV数据导入",
+      "text": "CSV imports silently shift rows into the wrong columns when the first record is wider than the header",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47560",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47553",
+      "scenario": "知识库管理",
+      "text": "KnowledgeFS upgrade cleanup removes uploads still referenced by chat attachments",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the contribution guidelines and language policy. - [x] This is a bug report. - [x] I searched existing issues, including closed reports. - [x] I am submitting this report in English. ###… | 原帖链接：https://github.com/langgenius/dify/issues/47553",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47550",
+      "scenario": "工作流与变量",
+      "text": "Restored workflow runs lose offloaded node outputs after orphan cleanup",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the contributing guide and language policy. - [x] This is a bug report. - [x] I searched existing issues, including closed issues. - [x] This report is in English. - [x] I have filled in… | 原帖链接：https://github.com/langgenius/dify/issues/47550",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47543",
+      "scenario": "前端与控制台",
+      "text": "Console output after upgrading to 1.20.0 Unchecked runtime. lastError: Could not establish connection.Receiving end does not exist.",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47543",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47530",
+      "scenario": "工作流与变量",
+      "text": "The new Agent cannot pass variables in the chatflow",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47530",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47527",
+      "scenario": "工具与插件生态",
+      "text": "Custom tool import fails for valid Swagger 2.0 schemas with KeyError 'servers'",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47527",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47526",
+      "scenario": "工作流与变量",
+      "text": "Tool node run fails with \"value must be a list\" when an optional input is in variable mode with no variable selected",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47526",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47512",
+      "scenario": "工具与插件生态",
+      "text": "Plugin endpoint list only displays the first 100 entries with no pagination",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47512",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47507",
+      "scenario": "任务队列与稳定性",
+      "text": "Enqueuing a Celery task hangs for about 16 minutes after the Redis broker connection is dropped without being closed",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47507",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47499",
+      "scenario": "工作流与变量",
+      "text": "Python Code node fails to start a single thread with sandbox 0.2.15 and no custom syscall list",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47499",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47491",
+      "scenario": "知识库管理",
+      "text": "Knowledge base cleaner corrupts clickable images `[![alt](img)](link)` when \"Remove all URLs and email addresses\" is enabled",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47491",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47488",
+      "scenario": "CSV数据导入",
+      "text": "Annotation CSV import drops valid rows, or refuses a file within the limit, when some rows have an empty question or answer",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47488",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47485",
+      "scenario": "前端与控制台",
+      "text": "[bug] Pagination says there are 3 rows, but returns 5 rows",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47485",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47484",
+      "scenario": "工程与测试治理",
+      "text": "[Refactor/Chore] Align backend-code-review skill with api/AGENTS.md & code-review.instructions.md (missing API_SCHEMA_GUIDE, P3 policy drift, and stale icon path)",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for refac… | 原帖链接：https://github.com/langgenius/dify/issues/47484",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47479",
+      "scenario": "工程与测试治理",
+      "text": "remove usage of `__new__` in code",
+      "context": "Issue 正文摘录：this is quite annoying. @dosu what do you think… | 原帖链接：https://github.com/langgenius/dify/issues/47479",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47468",
+      "scenario": "产品功能需求",
+      "text": "Localize built-in emails across supported interface languages",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] I have searched for ex… | 原帖链接：https://github.com/langgenius/dify/issues/47468",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47454",
+      "scenario": "产品功能需求",
+      "text": "More conveniently replace the large language models used in each node of the work/chatflow.",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] I have searched for ex… | 原帖链接：https://github.com/langgenius/dify/issues/47454",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47434",
+      "scenario": "工程与测试治理",
+      "text": "Tracking issue: flaky tests that remove PRs from the merge queue",
+      "context": "Issue 正文摘录：## Scope Track CI failures that remove PRs from the `main` merge queue. Keep one entry per root cause with the current status, evidence, and linked fix. ## Open items - [ ] **Built-in Tools Marketplace native scroll.** `… | 原帖链接：https://github.com/langgenius/dify/issues/47434",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47427",
+      "scenario": "向量库检索与删除",
+      "text": "Qdrant: delete_by_metadata_field ignores group_id and can delete points from other datasets sharing the collection",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47427",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47425",
+      "scenario": "向量库检索与删除",
+      "text": "Huawei Cloud: delete_by_metadata_field deletes other annotations whose id shares a token, and at most 10 documents",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47425",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47423",
+      "scenario": "前端与控制台",
+      "text": "App metadata remains stale in Home recent apps after editing in Studio",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47423",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47417",
+      "scenario": "工程与测试治理",
+      "text": "[Refactor/Chore] Align api/AGENTS.md and Makefile make test with root AGENTS.md resource guardrail",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for refac… | 原帖链接：https://github.com/langgenius/dify/issues/47417",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47410",
+      "scenario": "工作流与变量",
+      "text": "Renaming a chatflow conversation variable breaks every existing conversation",
+      "context": "Issue 正文摘录：### Self Checks - [X] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [X] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47410",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47409",
+      "scenario": "Agent安全审核",
+      "text": "Agent apps with output moderation show the answer twice and never replace a flagged answer",
+      "context": "Issue 正文摘录：### Self Checks - [X] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [X] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47409",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47403",
+      "scenario": "CLI工具",
+      "text": "difyctl emits buffered SSE events after Ctrl+C",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is a bug report.… | 原帖链接：https://github.com/langgenius/dify/issues/47403",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47400",
+      "scenario": "向量库检索与删除",
+      "text": "vdb-couchbase: document_ids_filter is ignored, so a restricted search still returns other documents",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47400",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47398",
+      "scenario": "向量库检索与删除",
+      "text": "vdb-lindorm: delete_by_metadata_field deletes only the first 10 documents of a matching set",
+      "context": "Issue 正文摘录：### Self Checks - [x] I have read the [Contributing Guide](https://github.com/langgenius/dify/blob/main/CONTRIBUTING.md) and [Language Policy](https://github.com/langgenius/dify/issues/1542). - [x] This is only for bug r… | 原帖链接：https://github.com/langgenius/dify/issues/47398",
+      "facts": {}
+    },
+    {
+      "id": "DIFY-47395",
+      "scenario": "产品功能需求",
+      "text": "Feature: browser layer for agent apps (browser-use based)",
+      "context": "Issue 正文摘录：## Problem Agent apps (and agent v2 workflow nodes) can already run shell commands in a sandbox, but many real tasks need a browser: filling forms, clicking through multi-step flows, reading rendered pages, scraping dyn… | 原帖链接：https://github.com/langgenius/dify/issues/47395",
+      "facts": {}
+    }
+  ],
+  "groups": [
+    {
+      "id": "G005",
+      "title": "工作流/Chatflow 变量传递、重命名及节点执行异常",
+      "category": "执行异常",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47550",
+        "DIFY-47530",
+        "DIFY-47526",
+        "DIFY-47499",
+        "DIFY-47410"
+      ],
+      "reason": "涉及新 Agent 无法传参、重命名会话变量导致历史会话全部崩溃、孤儿清理丢失节点输出、Tool 节点可选变量报错及 Sandbox 线程启动失败，直接阻断核心编排链路。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47550",
+          "quote": "Restored workflow runs lose offloaded node outputs after orphan cleanup"
+        },
+        {
+          "record_id": "DIFY-47530",
+          "quote": "The new Agent cannot pass variables in the chatflow"
+        },
+        {
+          "record_id": "DIFY-47526",
+          "quote": "Tool node run fails with \"value must be a list\" when an optional input is in variable mode with no variable selected"
+        },
+        {
+          "record_id": "DIFY-47499",
+          "quote": "Python Code node fails to start a single thread with sandbox 0.2.15 and no custom syscall list"
+        },
+        {
+          "record_id": "DIFY-47410",
+          "quote": "Renaming a chatflow conversation variable breaks every existing conversation"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "按核心编排链路归口给工作流产品与研发团队，优先修复变量重命名破坏历史会话与 Agent 传参阻断问题。",
+      "missing_information": [
+        "工作流 DSL 导出文件与沙箱/运行日志"
+      ],
+      "needs_product_review": true,
+      "count": 5,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G001",
+      "title": "向量库元数据删除/过滤失效，存在跨知识库误删或越权检索风险",
+      "category": "输出质量",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47427",
+        "DIFY-47425",
+        "DIFY-47400",
+        "DIFY-47398"
+      ],
+      "reason": "Qdrant、Huawei Cloud、Couchbase、Lindorm 四个向量库适配器均出现元数据过滤或批量删除缺陷，部分情况会导致跨数据集误删或绕过限制返回其他文档。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47427",
+          "quote": "Qdrant: delete_by_metadata_field ignores group_id and can delete points from other datasets sharing the collection"
+        },
+        {
+          "record_id": "DIFY-47425",
+          "quote": "Huawei Cloud: delete_by_metadata_field deletes other annotations whose id shares a token, and at most 10 documents"
+        },
+        {
+          "record_id": "DIFY-47400",
+          "quote": "vdb-couchbase: document_ids_filter is ignored, so a restricted search still returns other documents"
+        },
+        {
+          "record_id": "DIFY-47398",
+          "quote": "vdb-lindorm: delete_by_metadata_field deletes only the first 10 documents of a matching set"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "立即升级为 P0/P1 安全与数据完整性缺陷，由产品与存储研发统一审计全部向量库适配器的 delete_by_metadata_field 与 filter 逻辑。",
+      "missing_information": [
+        "各向量库受影响的线上版本范围与最小复现步骤"
+      ],
+      "needs_product_review": true,
+      "count": 4,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G002",
+      "title": "CSV 导入静默丢行、错列或误拒合规文件",
+      "category": "输出质量",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47564",
+        "DIFY-47560",
+        "DIFY-47488"
+      ],
+      "reason": "评测与标注 CSV 导入在遇到未闭合引号、超宽首行或空问答行时静默吞行、错列或错误拒绝文件，直接破坏评测与标注数据准确性。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47564",
+          "quote": "Evaluation CSV import silently swallows rows after an unclosed quote"
+        },
+        {
+          "record_id": "DIFY-47560",
+          "quote": "CSV imports silently shift rows into the wrong columns when the first record is wider than the header"
+        },
+        {
+          "record_id": "DIFY-47488",
+          "quote": "Annotation CSV import drops valid rows, or refuses a file within the limit, when some rows have an empty question or answer"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "推动产品与研发统一 CSV 解析校验规范，对异常行给出显式报错与行号提示，禁止静默丢弃数据。",
+      "missing_information": [
+        "触发问题的示例 CSV 文件与导入接口日志"
+      ],
+      "needs_product_review": true,
+      "count": 3,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G003",
+      "title": "知识库清理/清洗误删附件或破坏图片链接，独立检索测试忽略变量",
+      "category": "输出质量",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47553",
+        "DIFY-47491",
+        "DIFY-47562"
+      ],
+      "reason": "KnowledgeFS 升级清理误删仍在对话中引用的附件、清洗规则破坏 Markdown 可点击图片，且独立检索测试忽略手动元数据过滤中的变量。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47553",
+          "quote": "KnowledgeFS upgrade cleanup removes uploads still referenced by chat attachments"
+        },
+        {
+          "record_id": "DIFY-47491",
+          "quote": "Knowledge base cleaner corrupts clickable images `[![alt](img)](link)` when \"Remove all URLs and email addresses\" is enabled"
+        },
+        {
+          "record_id": "DIFY-47562",
+          "quote": "Standalone Knowledge Retrieval tests ignore variables used in manual metadata filters"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "拆分跟进：附件误删需立即阻断升级清理风险；Markdown 图片清洗与检索测试变量问题纳入近期迭代修复。",
+      "missing_information": [
+        "KnowledgeFS 升级脚本环境信息与受影响附件规模"
+      ],
+      "needs_product_review": true,
+      "count": 3,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G004",
+      "title": "Agent 输出审核失效且重复展示回答，存在合规风险",
+      "category": "输出质量",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47409"
+      ],
+      "reason": "开启输出审核的 Agent 应用既重复输出回答，又未能替换被标记的违规内容，直接影响内容安全防线。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47409",
+          "quote": "Agent apps with output moderation show the answer twice and never replace a flagged answer"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "作为高优先级内容安全缺陷交产品与后端排查流式输出与审核拦截的衔接逻辑。",
+      "missing_information": [
+        "使用的审核插件类型与模型流式响应抓包"
+      ],
+      "needs_product_review": true,
+      "count": 1,
+      "suggested_owner": "产品部员工1（产品接口）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G006",
+      "title": "Redis 断连后 Celery 入队阻塞约 16 分钟",
+      "category": "执行异常",
+      "severity": "高",
+      "source_ids": [
+        "DIFY-47507"
+      ],
+      "reason": "Redis 连接异常断开未关闭时任务入队长时间挂起，严重影响高并发或不稳定网络下的线上可用性。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47507",
+          "quote": "Enqueuing a Celery task hangs for about 16 minutes after the Redis broker connection is dropped without being closed"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "转交后端基础架构排查 Celery/Redis 超时与心跳重连参数配置。",
+      "missing_information": [
+        "Redis 部署模式与当前超时配置"
+      ],
+      "needs_product_review": true,
+      "count": 1,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G008",
+      "title": "前端升级报错、分页计数不准及首页元数据缓存陈旧",
+      "category": "执行异常",
+      "severity": "中",
+      "source_ids": [
+        "DIFY-47543",
+        "DIFY-47485",
+        "DIFY-47423"
+      ],
+      "reason": "升级 1.20.0 后控制台报错、分页显示 3 条却返回 5 条、Studio 修改应用后首页最近列表信息未刷新，影响日常操作体验。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47543",
+          "quote": "Console output after upgrading to 1.20.0 Unchecked runtime. lastError: Could not establish connection.Receiving end does not exist."
+        },
+        {
+          "record_id": "DIFY-47485",
+          "quote": "[bug] Pagination says there are 3 rows, but returns 5 rows"
+        },
+        {
+          "record_id": "DIFY-47423",
+          "quote": "App metadata remains stale in Home recent apps after editing in Studio"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "汇总给前端与接口团队排查缓存失效与分页统计口径，并确认控制台报错是否受浏览器扩展影响。",
+      "missing_information": [
+        "浏览器版本、已装扩展及对应接口响应体"
+      ],
+      "needs_product_review": true,
+      "count": 3,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G010",
+      "title": "高频产品增强需求：工作流批量换模型、邮件多语言与 Agent 浏览器层",
+      "category": "功能需求",
+      "severity": "中",
+      "source_ids": [
+        "DIFY-47468",
+        "DIFY-47454",
+        "DIFY-47395"
+      ],
+      "reason": "用户明确提出三项产品演进需求：更方便地批量替换工作流节点模型、内置邮件多语言本地化、为 Agent 增加基于 browser-use 的浏览器层。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47468",
+          "quote": "Localize built-in emails across supported interface languages"
+        },
+        {
+          "record_id": "DIFY-47454",
+          "quote": "More conveniently replace the large language models used in each node of the work/chatflow."
+        },
+        {
+          "record_id": "DIFY-47395",
+          "quote": "Feature: browser layer for agent apps (browser-use based)"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "纳入产品需求池评估优先级，其中“工作流节点批量替换模型”对运营与开发者日常提效价值最高，建议优先调研。",
+      "missing_information": [
+        "社区点赞数与企业客户需求频次统计"
+      ],
+      "needs_product_review": true,
+      "count": 3,
+      "suggested_owner": "产品部员工1（需求评估）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G007",
+      "title": "自定义工具 Swagger 2.0 导入报错与插件端点列表缺少分页",
+      "category": "执行异常",
+      "severity": "中",
+      "source_ids": [
+        "DIFY-47527",
+        "DIFY-47512"
+      ],
+      "reason": "合法 Swagger 2.0 Schema 导入报 KeyError，且插件端点列表仅展示前 100 条无分页，影响插件与工具生态接入。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47527",
+          "quote": "Custom tool import fails for valid Swagger 2.0 schemas with KeyError 'servers'"
+        },
+        {
+          "record_id": "DIFY-47512",
+          "quote": "Plugin endpoint list only displays the first 100 entries with no pagination"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "补齐 Swagger 2.0 兼容转换逻辑，并为插件端点列表增加分页与检索能力。",
+      "missing_information": [
+        "触发报错的 Swagger 2.0 脱敏样例"
+      ],
+      "needs_product_review": true,
+      "count": 2,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G011",
+      "title": "内部工程规范、测试稳定性与代码重构任务（非终端用户反馈）",
+      "category": "信息不足",
+      "severity": "低",
+      "source_ids": [
+        "DIFY-47484",
+        "DIFY-47479",
+        "DIFY-47434",
+        "DIFY-47417"
+      ],
+      "reason": "四条 Issue 均属于仓库内部 AGENTS.md 对齐、CI 脆弱测试跟踪及 __new__ 重构，不属于终端用户产品反馈，需在运营汇总中过滤分流。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47484",
+          "quote": "[Refactor/Chore] Align backend-code-review skill with api/AGENTS.md & code-review.instructions.md (missing API_SCHEMA_GUIDE, P3 policy drift, and stale icon path)"
+        },
+        {
+          "record_id": "DIFY-47479",
+          "quote": "remove usage of `__new__` in code"
+        },
+        {
+          "record_id": "DIFY-47434",
+          "quote": "Tracking issue: flaky tests that remove PRs from the merge queue"
+        },
+        {
+          "record_id": "DIFY-47417",
+          "quote": "[Refactor/Chore] Align api/AGENTS.md and Makefile make test with root AGENTS.md resource guardrail"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "在运营周报中与终端用户反馈隔离，直接留给研发工程团队内部看板跟踪。",
+      "missing_information": [
+        "无需向用户补问，建议后续在数据接入层按标签自动过滤 Chore/Tracking 类 Issue"
+      ],
+      "needs_product_review": false,
+      "count": 4,
+      "suggested_owner": "运营实习生（补问后再分派）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    },
+    {
+      "id": "G009",
+      "title": "difyctl 在 Ctrl+C 中断后仍输出缓冲 SSE 事件",
+      "category": "执行异常",
+      "severity": "低",
+      "source_ids": [
+        "DIFY-47403"
+      ],
+      "reason": "命令行工具中断信号处理不够干净，影响 CLI 开发者使用体验，但不影响核心业务数据。",
+      "evidence": [
+        {
+          "record_id": "DIFY-47403",
+          "quote": "difyctl emits buffered SSE events after Ctrl+C"
+        }
+      ],
+      "faq_id": null,
+      "suggestion": "转交 CLI 维护者优化中断信号与输出缓冲清理逻辑。",
+      "missing_information": [
+        "操作系统与终端环境信息"
+      ],
+      "needs_product_review": false,
+      "count": 1,
+      "suggested_owner": "产品部员工1（协调技术部员工1）",
+      "faq_answer": null,
+      "review": {
+        "decision": "pending",
+        "note": ""
+      }
+    }
+  ]
+}/*__DATA_END__*/;
+const AUDIT = /*__AUDIT_START__*/{
+  "machine_checks": "passed",
+  "checks": [
+    "输入与知识快照指纹一致",
+    "原始编号完整且各归一组",
+    "主分类和严重程度合法",
+    "逐条引用来自原文",
+    "场景与已知前提一致",
+    "FAQ编号、依据和适用条件匹配",
+    "频次由来源编号自动计算"
+  ],
+  "input_digest": "9f88afcd9b91a9f49929bb8590130072d2773883422b20f3d3176d6271195c44",
+  "analysis_digest": "9c1039929a4f0301a3b460499e770fbd09ed931cc5fa7e105567e4106289672d",
+  "review_status": {
+    "pending": 11
+  },
+  "automatic_checks_scope": "结构、来源、已声明事实前提和FAQ条件，语义仍需人工判断",
+  "script_seconds": 0.001507,
+  "timing_scope": "结构核验与报告文本生成，未包含AI分析、人工复核和文件写入"
+}/*__AUDIT_END__*/;
+let currentSev = 'ALL';
+let decisions = {};
+let notes = {};
+let openRecords = new Set();
+
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+function highlightQuote(fullText, quote) {
+  const safeFull = esc(fullText);
+  const safeQuote = esc(quote);
+  if (!safeQuote || !safeFull.includes(safeQuote)) return safeFull;
+  return safeFull.replace(safeQuote, `<mark class="hl">${safeQuote}</mark>`);
+}
+
+function initDecisions() {
+  decisions = {};
+  notes = {};
+  openRecords = new Set();
+  (DATA.groups || []).forEach(g => {
+    decisions[g.id] = (g.review && g.review.decision) ? g.review.decision : 'pending';
+    notes[g.id] = (g.review && g.review.note) ? g.review.note : '';
+  });
+}
+
+function render() {
+  const recMap = Object.fromEntries((DATA.records || []).map(r => [r.id, r]));
+  document.getElementById('dataset-title').textContent = DATA.dataset_name || '反馈分诊与原文核验看板';
+  document.getElementById('dataset-sub').textContent = `分析者：${DATA.analyst || '-'} · 数据性质：${DATA.data_kind === 'user_provided' ? '真实公开数据' : '合成演示数据'}`;
+  document.getElementById('digest-badge').textContent = `SHA-256: ${(DATA.input_digest || '').slice(0, 12)}`;
+  document.getElementById('kpi-total').textContent = `${DATA.record_count} 条`;
+  document.getElementById('kpi-groups').textContent = `${DATA.group_count} 组`;
+
+  const highGroups = (DATA.groups || []).filter(g => g.severity === '高');
+  const highCount = highGroups.reduce((s, g) => s + g.count, 0);
+  document.getElementById('kpi-high').textContent = `${highGroups.length} 组 / ${highCount} 条`;
+  document.getElementById('kpi-checks').textContent = `${AUDIT.checks.length} / ${AUDIT.checks.length} 通过`;
+
+  const catBars = document.getElementById('cat-bars');
+  catBars.innerHTML = '';
+  Object.entries(DATA.category_counts || {}).sort((a,b) => b[1] - a[1]).forEach(([name, count]) => {
+    const pct = DATA.record_count ? Math.round((count / DATA.record_count) * 100) : 0;
+    catBars.innerHTML += `
+      <div class="bar-row">
+        <div class="bar-head"><span>${esc(name)}</span><strong>${count} 条 (${pct}%)</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      </div>`;
+  });
+
+  document.getElementById('check-list').innerHTML = AUDIT.checks.map(c => `<li><span class="dot-ok"></span><span>${esc(c)}</span></li>`).join('');
+
+  const vals = Object.values(decisions);
+  const cConf = vals.filter(v => v === 'confirmed').length;
+  const cEdit = vals.filter(v => v === 'needs_edit').length;
+  const cPend = vals.filter(v => v === 'pending').length;
+  document.getElementById('review-summary').textContent = `人工复核：已确认 ${cConf} · 需修改 ${cEdit} · 待复核 ${cPend}`;
+
+  const cards = document.getElementById('cards');
+  const filtered = currentSev === 'ALL' ? DATA.groups : DATA.groups.filter(g => g.severity === currentSev);
+  cards.innerHTML = filtered.map(g => {
+    const st = decisions[g.id] || 'pending';
+    const faqHtml = g.faq_id
+      ? `<div class="faq-box"><strong>命中现成 FAQ（${esc(g.faq_id)}）：</strong>${esc(g.faq_answer || '')}</div>`
+      : '';
+    const evHtml = (g.evidence || []).map(e => {
+      const rec = recMap[e.record_id] || {};
+      const key = `${g.id}::${e.record_id}`;
+      const isOpen = openRecords.has(key);
+      const factsEntries = Object.entries(rec.facts || {});
+      const factsHtml = factsEntries.length
+        ? factsEntries.map(([k, v]) => `<span class="fact-tag">${esc(k)}: ${esc(JSON.stringify(v))}</span>`).join('')
+        : '<span style="color:#94a3b8;font-size:12px;">无额外前提字段</span>';
+      return `
+        <div class="ev-item ${isOpen ? 'open' : ''}" data-key="${esc(key)}">
+          <div class="ev-head">
+            <div class="ev-quote"><span class="rid">[${esc(e.record_id)}]</span>${esc(e.quote)}</div>
+            <span class="ev-toggle">${isOpen ? '收起原文 ▴' : '查看完整原文 ▾'}</span>
+          </div>
+          <div class="ev-full">
+            <div class="ev-full-row"><span class="ev-lbl">原始全文</span>${highlightQuote(rec.text || '（无原始文本）', e.quote)}</div>
+            <div class="ev-full-row"><span class="ev-lbl">补充上下文</span>${highlightQuote(rec.context || '（无补充说明）', e.quote)}</div>
+            <div class="ev-full-row"><span class="ev-lbl">场景 / 已知事实</span><span class="fact-tag">场景: ${esc(rec.scenario || '-')}</span>${factsHtml}</div>
+          </div>
+        </div>`;
+    }).join('');
+
+    const noteBox = st === 'needs_edit'
+      ? `<input class="note-input" data-gid="${esc(g.id)}" placeholder="请填写需修改原因（例如：AI误判了分类、应拆分为两组等）..." value="${esc(notes[g.id] || '')}" />`
+      : '';
+
+    return `
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-title-row">
+              <span class="gid">${esc(g.id)}</span>
+              <span class="sev sev-${esc(g.severity)}">${esc(g.severity)}严重度</span>
+              <span class="cat">${esc(g.category)}</span>
+              <span class="count-badge">${g.count} 条反馈</span>
+              <span style="font-size:12px;color:#64748b;">建议跟进：${esc(g.suggested_owner)}</span>
+            </div>
+            <h3>${esc(g.title)}</h3>
+          </div>
+          <div class="review-bar">
+            <select class="review-select ${st}" data-gid="${esc(g.id)}">
+              <option value="pending" ${st==='pending'?'selected':''}>待复核 pending</option>
+              <option value="confirmed" ${st==='confirmed'?'selected':''}>已确认 confirmed</option>
+              <option value="needs_edit" ${st==='needs_edit'?'selected':''}>需修改 needs_edit</option>
+            </select>
+          </div>
+        </div>
+        <div class="triage-box">
+          <div><strong>分诊理由：</strong>${esc(g.reason)}</div>
+          <div><strong>建议动作：</strong>${esc(g.suggestion)}</div>
+        </div>
+        ${faqHtml}
+        <div class="quotes">${evHtml}</div>
+        ${noteBox}
+      </div>`;
+  }).join('');
+
+  document.querySelectorAll('.ev-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const item = head.closest('.ev-item');
+      const key = item.dataset.key;
+      if (openRecords.has(key)) openRecords.delete(key);
+      else openRecords.add(key);
+      render();
+    });
+  });
+
+  document.querySelectorAll('.review-select').forEach(sel => {
+    sel.addEventListener('change', e => {
+      decisions[e.target.dataset.gid] = e.target.value;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.note-input').forEach(inp => {
+    inp.addEventListener('input', e => {
+      notes[e.target.dataset.gid] = e.target.value;
+    });
+  });
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSev = btn.dataset.sev;
+    render();
+  });
+});
+
+document.getElementById('file-input').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (!parsed.groups || !parsed.records) throw new Error('请选择脚本生成的「结果数据.json」文件');
+      DATA = parsed;
+      initDecisions();
+      render();
+    } catch (err) { alert('导入失败：' + err.message); }
+  };
+  reader.readAsText(file, 'utf-8');
+});
+
+document.getElementById('export-btn').addEventListener('click', () => {
+  const missingNote = Object.entries(decisions).find(([gid, d]) => d === 'needs_edit' && !(notes[gid] || '').trim());
+  if (missingNote) {
+    alert(`请先填写 ${missingNote[0]} 的「需修改原因」，再导出人工复核文件。`);
+    return;
+  }
+  const payload = {
+    input_digest: DATA.input_digest,
+    analysis_digest: DATA.analysis_digest,
+    reviewer: '产品运营复核人',
+    decisions: Object.entries(decisions).map(([group_id, decision]) => ({
+      group_id, decision, note: (notes[group_id] || '').trim()
+    }))
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '人工复核.json';
+  a.click();
+});
+
+initDecisions();
+render();
+</script>
+</body>
+</html>

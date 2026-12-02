@@ -9,12 +9,12 @@
     "FAQ编号、依据和适用条件匹配",
     "频次由来源编号自动计算"
   ],
-  "input_digest": "1b434a0e715f5d19c3a71d8c5e32dc9a3a86f8d94c1bf67a3ffa3de4e50f6d42",
-  "analysis_digest": "c4062d1ace7d395843783e12b1829b3e130200af6879d3b1750facf488d5ee72",
+  "input_digest": "9f88afcd9b91a9f49929bb8590130072d2773883422b20f3d3176d6271195c44",
+  "analysis_digest": "9c1039929a4f0301a3b460499e770fbd09ed931cc5fa7e105567e4106289672d",
   "review_status": {
     "pending": 11
   },
   "automatic_checks_scope": "结构、来源、已声明事实前提和FAQ条件，语义仍需人工判断",
-  "script_seconds": 0.001468,
+  "script_seconds": 0.001507,
   "timing_scope": "结构核验与报告文本生成，未包含AI分析、人工复核和文件写入"
 }
