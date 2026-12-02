@@ -1,10 +1,15 @@
 # AI 反馈运营 Skill（`feedback-review`）
 
+[![在线交互体验看板](https://img.shields.io/badge/🚀_免下载在线交互体验看板-点击立即试用-2563eb?style=for-the-badge)](https://yuhouchunyang-alt.github.io/feedback-review-skill/report_viewer.html)
+[![单元测试](https://img.shields.io/badge/自动化行为测试-14%2F14_通过-16a34a?style=for-the-badge)](feedback-review/tests/test_pipeline.py)
+[![零依赖](https://img.shields.io/badge/Python_标准库-零第三方依赖-0f172a?style=for-the-badge)](feedback-review/scripts/feedback_pipeline.py)
+
+> ### 👉 **[点击直接在线体验可视化分诊看板（GitHub Pages · 免下载秒开）](https://yuhouchunyang-alt.github.io/feedback-review-skill/report_viewer.html)**
+> 支持点击任意编号展开完整原文核对、查看 AI 分诊理由与现成 FAQ 话术、在线勾选人工复核并导出 `人工复核.json`。
+
 一个面向**产品、运营与客服团队**的可复现用户反馈分析 Agent Skill（VoC 闭环）：将零散用户反馈、工单或社区 Issue 自动整理为**可追溯原始编号的问题清单、FAQ 关联与周报草稿**，并通过零依赖 Python 确定性脚本实现**防遗漏、防伪造引用、防前提冲突、SHA-256 指纹校验**与 **Human-in-the-Loop 人工复核闭环**。
 
-> **免下载在线体验看板（GitHub Pages）**：👉 **[点击直接在线交互试用可视化核验看板（Dify 30 条真实公开数据）](https://yuhouchunyang-alt.github.io/feedback-review-skill/report_viewer.html)**
->
-> **开源说明**：本项目为脱敏抽象后的通用开源实现，包含合成测试数据集（20 条 / 8 条）以及基于知名开源 AI 平台 **Dify (`langgenius/dify`)** 的 **30 条真实公开 GitHub Issues 实测记录**，不含任何内部业务数据。当前阶段聚焦流程可靠性与核验准确性验证，真实业务提效幅度建议结合团队人工基线实测。
+> **开源说明**：本项目为脱敏抽象后的通用开源实现，包含全中文办公助手示例数据集（20 条 / 8 条）以及基于知名开源 AI 平台 **Dify (`langgenius/dify`)** 的 **30 条真实公开 GitHub Issues 实测记录**，不含任何内部业务数据。当前阶段聚焦流程可靠性与核验准确性验证，真实业务提效幅度建议结合团队人工基线实测。
 
 ---
 
